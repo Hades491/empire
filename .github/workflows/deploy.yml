@@ -31,7 +31,8 @@ jobs:
           assert len(scripts) == 1, "Expected exactly one workspace module script"
           Path("/tmp/empire-workspace.mjs").write_text(scripts[0])
           assert 'href="./workspace/"' in about, "Landing page is missing workspace navigation"
-          assert "href=\"./\"" not in about, "Landing page still contains a root-loop CTA"
+          assert 'class="enter" href="./workspace/"' in about, "Header workspace link is incorrect"
+          assert 'class="button" href="./workspace/"' in about, "Footer workspace link is incorrect"
           for asset in re.findall(r"url\(['\"]?\.\.?/([^'\")]+)", about):
               assert Path(asset).exists(), f"Missing local asset: {asset}"
           class CheckHTML(HTMLParser):
