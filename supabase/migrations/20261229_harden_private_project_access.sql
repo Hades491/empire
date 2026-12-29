@@ -94,7 +94,7 @@ begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
   if private.current_project_role(p_project_id) <> 'owner' then raise exception 'Only the project owner can invite members'; end if;
   if p_role not in ('editor','viewer') then raise exception 'Invalid role'; end if;
-  if v_email is null or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\\.[^[:space:]@]+$' then raise exception 'Enter a valid email address'; end if;
+  if v_email is null or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then raise exception 'Enter a valid email address'; end if;
   if v_email = lower(coalesce(auth.jwt() ->> 'email','')) then raise exception 'The owner already has access'; end if;
   if exists (select 1 from public.project_members pm where pm.project_id = p_project_id and pm.member_email = v_email) then raise exception 'This person is already a project member'; end if;
   insert into public.project_invitations(project_id, invite_email, role, invited_by) values (p_project_id, v_email, p_role, auth.uid()) returning token into v_token;
