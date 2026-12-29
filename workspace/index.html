@@ -36,6 +36,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 const SUPABASE_URL='https://mvriklubjerxykzpgcyn.supabase.co';
 const SUPABASE_KEY='sb_publishable_eRXhs6aSPHt7iQqJDyt4Mw_YzT15BYO';
+const APP_REDIRECT_URL='https://hades491.github.io/empire/workspace/';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let mode='login', user=null, projects=[], activeProject=null;
@@ -46,8 +47,8 @@ function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','
 function validUrl(v){if(!v)return null;try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.toString():null}catch{return null}}
 function setMode(next){mode=next;$('loginTab').classList.toggle('primary',mode==='login');$('signupTab').classList.toggle('primary',mode==='signup');$('authSubmit').textContent=mode==='login'?'Sign in':'Create account';$('password').autocomplete=mode==='login'?'current-password':'new-password';clearMessage('authMessage')}
 $('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase(),password=$('password').value;$('authSubmit').disabled=true;clearMessage('authMessage');try{const result=mode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){message('authMessage','Account created. Check your email for the confirmation link, then return here to sign in.','success')}else await syncSession()}catch(err){message('authMessage',err.message||'Authentication failed.','error')}finally{$('authSubmit').disabled=false}});
-$('googleBtn').onclick=async()=>{try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(err){message('authMessage',err.message+' If Google sign-in is not enabled in Supabase, use email and password or enable the Google provider in the Supabase dashboard.','error')}};
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase(),password=$('password').value;$('authSubmit').disabled=true;clearMessage('authMessage');try{const result=mode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:APP_REDIRECT_URL}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){message('authMessage','Account created. Check your email for the confirmation link, then return here to sign in.','success')}else await syncSession()}catch(err){message('authMessage',err.message||'Authentication failed.','error')}finally{$('authSubmit').disabled=false}});
+$('googleBtn').onclick=async()=>{try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_REDIRECT_URL}});if(error)throw error}catch(err){message('authMessage',err.message+' If Google sign-in is not enabled in Supabase, use email and password or enable the Google provider in the Supabase dashboard.','error')}};
 $('signOut').onclick=async()=>{await supabase.auth.signOut();user=null;projects=[];renderAuth()};
 function renderAuth(){show($('authView'),!user);show($('appView'),!!user);show($('signOut'),!!user);$('userEmail').textContent=user?.email||''}
 async function syncSession(){const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;renderAuth();if(user){await loadProjects();await acceptInviteFromUrl()}}
