@@ -143,7 +143,7 @@ async function openProductDashboard(id){
  $('dashLoading').remove();
  if(eventsRes.error||feedbackRes.error){$('dashContent').innerHTML='<div class="notice error">Could not load product data: '+escapeHtml((eventsRes.error||feedbackRes.error).message)+'</div>';return}
  const ev=eventsRes.data||[], fb=feedbackRes.data||[];
- const visitors=new Set(ev.map(x=>x.visitor_id)), active=new Set(ev.filter(x=>x.created_at>=fiveMin).map(x=>x.visitor_id)), newUsers=new Set(ev.filter(x=>x.event_name==='signup'&&x.created_at>=monthStart).map(x=>x.visitor_id)), mau=visitors.size;
+ const visitors=new Set(ev.filter(x=>x.created_at>=since).map(x=>x.visitor_id)), active=new Set(ev.filter(x=>x.created_at>=fiveMin).map(x=>x.visitor_id)), allAccounts=new Set(ev.filter(x=>x.event_name==='signup').map(x=>x.visitor_id)), newUsers=new Set(ev.filter(x=>x.event_name==='signup'&&x.created_at>=monthStart).map(x=>x.visitor_id)), mau=visitors.size;
  const cats={};fb.forEach(x=>cats[x.category]=(cats[x.category]||0)+1);
  const bars=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="bar-row"><span>'+escapeHtml(k)+'</span><div class="bar"><i style="width:'+Math.max(3,v/Math.max(1,fb.length)*100)+'%"></i></div><b>'+v+'</b></div>').join('')||'<p class="muted">No feedback categories yet.</p>';
  const feedback=fb.map(x=>'<article class="feedback-item"><div class="rowitem"><b>'+escapeHtml(x.title)+'</b><span class="pill">'+escapeHtml(x.category)+'</span></div><p>'+escapeHtml(x.message)+'</p><small>'+new Date(x.created_at).toLocaleString()+(x.rating?' · Rating '+x.rating+'/5':'')+'</small></article>').join('')||'<p class="muted">No responses yet. Share your feedback link to start collecting them.</p>';
