@@ -130,27 +130,9 @@ async function saveProject(e){e.preventDefault();const f=new FormData(e.target),
 
 const feedbackUrl=id=>location.origin+location.pathname+'?feedback='+encodeURIComponent(id);
 async function openProductDashboard(id){
- const p=projects.find(x=>x.id===id);if(!p)return;
- activeProject=p;
- openModal(p.name+' — Intelligence', '<div class="dashboard"><div class="dash-head"><div><div class="eyebrow">Product intelligence / Overview</div><p class="muted">Live data collected through EMPIRE feedback and tracking.</p></div><div class="dash-action"><button id="copyFeedbackLink" class="btn primary">Copy feedback link</button><button id="teamSettings" class="btn">Team access</button></div></div><div id="dashLoading" class="notice">Loading product data…</div><div id="dashContent"></div></div>');
- $('teamSettings').onclick=()=>openManage(id);
- $('copyFeedbackLink').onclick=async()=>{await navigator.clipboard.writeText(feedbackUrl(id));$('copyFeedbackLink').textContent='Link copied'};
- const since=new Date(Date.now()-30*86400000).toISOString(), fiveMin=new Date(Date.now()-5*60000).toISOString(), monthStart=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString();
- const [eventsRes,feedbackRes]=await Promise.all([
-  supabase.from('product_events').select('visitor_id,event_name,created_at').eq('project_id',id).order('created_at',{ascending:false}).limit(10000),
-  supabase.from('product_feedback').select('id,category,title,message,rating,created_at').eq('project_id',id).order('created_at',{ascending:false}).limit(100)
- ]);
- $('dashLoading').remove();
- if(eventsRes.error||feedbackRes.error){$('dashContent').innerHTML='<div class="notice error">Could not load product data: '+escapeHtml((eventsRes.error||feedbackRes.error).message)+'</div>';return}
- const ev=eventsRes.data||[], fb=feedbackRes.data||[];
- const visitors=new Set(ev.filter(x=>x.created_at>=since).map(x=>x.visitor_id)), active=new Set(ev.filter(x=>x.created_at>=fiveMin).map(x=>x.visitor_id)), allAccounts=new Set(ev.filter(x=>x.event_name==='signup').map(x=>x.visitor_id)), newUsers=new Set(ev.filter(x=>x.event_name==='signup'&&x.created_at>=monthStart).map(x=>x.visitor_id)), mau=visitors.size;
- const cats={};fb.forEach(x=>cats[x.category]=(cats[x.category]||0)+1);
- const bars=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="bar-row"><span>'+escapeHtml(k)+'</span><div class="bar"><i style="width:'+Math.max(3,v/Math.max(1,fb.length)*100)+'%"></i></div><b>'+v+'</b></div>').join('')||'<p class="muted">No feedback categories yet.</p>';
- const feedback=fb.map(x=>'<article class="feedback-item"><div class="rowitem"><b>'+escapeHtml(x.title)+'</b><span class="pill">'+escapeHtml(x.category)+'</span></div><p>'+escapeHtml(x.message)+'</p><small>'+new Date(x.created_at).toLocaleString()+(x.rating?' · Rating '+x.rating+'/5':'')+'</small></article>').join('')||'<p class="muted">No responses yet. Share your feedback link to start collecting them.</p>';
- const snippet='<script async src="https://hades491.github.io/empire/track.js" data-empire-project="'+id+'"><\/script>';
- $('dashContent').innerHTML='<div class="dash-metrics"><div class="metric"><strong>'+fb.length+'</strong><span>Feedback responses</span></div><div class="metric"><strong>'+active.size+'</strong><span>Active now · 5 min</span></div><div class="metric"><strong>'+mau+'</strong><span>Active visitors · 30 days</span></div><div class="metric"><strong>'+newUsers.size+'</strong><span>Signups this month</span></div></div><div class="notice">Active and monthly visitor figures count unique browser/device IDs, not verified human accounts. Signup counts include only signup events your app explicitly sends with window.empireTrack(\'signup\'). The table is capped at the latest 10,000 events. Data shown is collected data; zero means no events have arrived yet.</div><div class="dash-columns"><section class="dash-panel"><h3>Latest user feedback</h3>'+feedback+'</section><section class="dash-panel"><h3>What users are reporting</h3>'+bars+'<hr style="border-color:var(--line);margin:20px 0"><h3>Connect product analytics</h3><p class="muted" style="font-size:11px;line-height:1.7">Add this snippet to your website before the closing body tag. It records page views and anonymous returning visitors.</p><textarea class="copybox" id="trackSnippet" readonly>'+snippet.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea><button id="copyTrack" class="btn" style="margin-top:8px">Copy tracking snippet</button><p class="muted" style="font-size:10px">Roblox, mobile apps and other platforms need a platform-specific integration. The website snippet does not track those automatically.</p></section></div>';
- $('copyTrack').onclick=async()=>{await navigator.clipboard.writeText(snippet);$('copyTrack').textContent='Copied'};
+ const target=new URL('dashboard.html',location.href);target.searchParams.set('product',id);location.href=target.toString();
 }
+
 async function showPublicFeedback(){
  const id=new URLSearchParams(location.search).get('feedback');if(!id)return false;
  show($('authView'),false);show($('appView'),false);show($('publicFeedbackView'),true);
