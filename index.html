@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://mvriklubjerxykzpgcyn.supabase.co","sb_publishable_eRXhs6aSPHt7iQqJDyt4Mw_YzT15BYO");
-const $=id=>document.getElementById(id);let user=null,timer,projectsCache=[],activeProject=null,activeEditId=null;
+const $=id=>document.getElementById(id);let user=null,timer,projectsCache=[],activeProject=null,activeEditId=null,memberRoles=new Map();
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),3200)}
 function loading(v){$("loading").classList.toggle("hidden",!v);if(v){$("welcome").classList.add("hidden");$("dashboard").classList.add("hidden")}}
 function signedOut(){user=null;loading(false);$("dashboard").classList.add("hidden");$("welcome").classList.remove("hidden");$("signout").classList.add("hidden")}
