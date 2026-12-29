@@ -1,18 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202a35"/><stop offset="1" stop-color="#0c1118"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f0d7a4"/><stop offset="1" stop-color="#a77b3d"/></linearGradient></defs>
-<rect width="1000" height="700" rx="28" fill="#090d13"/><rect x="18" y="18" width="964" height="664" rx="20" fill="url(#bg)" stroke="#b9935a" stroke-width="3"/>
-<rect x="18" y="18" width="205" height="664" rx="20" fill="#101923"/><path d="M203 18h20v664h-20" fill="#101923"/>
-<circle cx="62" cy="67" r="22" fill="none" stroke="url(#gold)" stroke-width="2"/><text x="62" y="76" text-anchor="middle" fill="#f0d7a4" font-family="Georgia" font-size="27">E</text><text x="98" y="74" fill="#f3ead8" font-family="Arial" font-size="19" letter-spacing="3">EMPIRE</text>
-<text x="48" y="139" fill="#8f9eac" font-family="Arial" font-size="12" letter-spacing="2">WORKSPACE</text>
-<rect x="42" y="160" width="158" height="42" rx="8" fill="#29394a"/><text x="65" y="187" fill="#f0d7a4" font-family="Arial" font-size="15">▦  Projects</text>
-<text x="65" y="239" fill="#aab6c2" font-family="Arial" font-size="15">◷  Activity</text><text x="65" y="286" fill="#aab6c2" font-family="Arial" font-size="15">♙  Members</text><text x="65" y="333" fill="#aab6c2" font-family="Arial" font-size="15">⚙  Settings</text>
-<text x="260" y="85" fill="#f5ecdd" font-family="Georgia" font-size="35">Your projects</text><text x="260" y="117" fill="#9eacb9" font-family="Arial" font-size="15">A clear view of everything you manage.</text>
-<rect x="755" y="56" width="185" height="43" rx="8" fill="url(#gold)"/><text x="847" y="83" text-anchor="middle" fill="#17120c" font-family="Arial" font-size="14" font-weight="bold">+ ADD PROJECT</text>
-<rect x="260" y="151" width="680" height="56" rx="9" fill="#111b26" stroke="#344454"/><text x="284" y="185" fill="#81909d" font-family="Arial" font-size="15">Search projects by name or URL...</text><text x="814" y="185" fill="#d7c39e" font-family="Arial" font-size="13">All types ▾</text>
-<g font-family="Arial"><rect x="260" y="230" width="325" height="155" rx="12" fill="#172431" stroke="#3b4b59"/><rect x="605" y="230" width="335" height="155" rx="12" fill="#172431" stroke="#3b4b59"/><rect x="260" y="405" width="325" height="155" rx="12" fill="#172431" stroke="#3b4b59"/><rect x="605" y="405" width="335" height="155" rx="12" fill="#172431" stroke="#3b4b59"/>
-<rect x="282" y="251" width="42" height="42" rx="9" fill="#33495a"/><text x="303" y="279" text-anchor="middle" fill="#e4c88f" font-size="20">W</text><text x="340" y="269" fill="#f3ead8" font-size="18">Portfolio website</text><text x="340" y="293" fill="#9baab7" font-size="13">Website · Updated today</text><text x="282" y="350" fill="#d7bd8e" font-size="13">Open project ↗</text>
-<rect x="628" y="251" width="42" height="42" rx="9" fill="#33495a"/><text x="649" y="279" text-anchor="middle" fill="#e4c88f" font-size="20">G</text><text x="686" y="269" fill="#f3ead8" font-size="18">Roblox adventure</text><text x="686" y="293" fill="#9baab7" font-size="13">Game · Team project</text><text x="628" y="350" fill="#d7bd8e" font-size="13">Manage access ↗</text>
-<rect x="282" y="426" width="42" height="42" rx="9" fill="#33495a"/><text x="303" y="454" text-anchor="middle" fill="#e4c88f" font-size="20">A</text><text x="340" y="444" fill="#f3ead8" font-size="18">Companion app</text><text x="340" y="468" fill="#9baab7" font-size="13">Mobile app · In progress</text><text x="282" y="525" fill="#d7bd8e" font-size="13">Edit details ↗</text>
-<rect x="628" y="426" width="42" height="42" rx="9" fill="#33495a"/><text x="649" y="454" text-anchor="middle" fill="#e4c88f" font-size="20">S</text><text x="686" y="444" fill="#f3ead8" font-size="18">Creator toolkit</text><text x="686" y="468" fill="#9baab7" font-size="13">SaaS · Private</text><text x="628" y="525" fill="#d7bd8e" font-size="13">View project ↗</text></g>
-<path d="M260 600h680" stroke="#384756"/><text x="260" y="633" fill="#8796a4" font-family="Arial" font-size="13">PRIVATE WORKSPACE  ·  PROJECTS  ·  TEAM ACCESS</text>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17283a"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#24384c"/><stop offset="1" stop-color="#172638"/></linearGradient>
+ <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#d8bd8a"/><stop offset="1" stop-color="#98784b"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1000" height="700" fill="#0b111a"/>
+<circle cx="800" cy="90" r="210" fill="#3c6682" opacity=".13" filter="url(#shadow)"/>
+<rect x="24" y="24" width="952" height="652" rx="24" fill="url(#bg)" stroke="#71869a" stroke-opacity=".35" stroke-width="2"/>
+<rect x="24" y="24" width="190" height="652" rx="24" fill="#101c2a"/>
+<path d="M194 24h20v652h-20" fill="#101c2a"/>
+<rect x="51" y="57" width="38" height="38" rx="11" fill="url(#accent)"/>
+<path d="M63 68h15M63 76h15M63 84h10" stroke="#14202b" stroke-width="3" stroke-linecap="round"/>
+<text x="101" y="83" fill="#f2eadb" font-family="Arial" font-size="18" letter-spacing="2">WORKSPACE</text>
+<text x="52" y="148" fill="#8294a6" font-family="Arial" font-size="11" letter-spacing="2">YOUR SPACE</text>
+<rect x="43" y="169" width="151" height="45" rx="9" fill="#293e52"/>
+<rect x="58" y="183" width="15" height="15" rx="3" fill="#d8bd8a"/>
+<path d="M61 190h9M65 186v9" stroke="#172638" stroke-width="1.8"/>
+<text x="84" y="197" fill="#f1dfbd" font-family="Arial" font-size="14">Projects</text>
+<text x="84" y="255" fill="#a6b3bf" font-family="Arial" font-size="14">Team access</text>
+<text x="84" y="306" fill="#a6b3bf" font-family="Arial" font-size="14">Shared with me</text>
+<path d="M55 238h13M55 289h13" stroke="#a6b3bf" stroke-width="2" stroke-linecap="round"/>
+<text x="249" y="88" fill="#f5efe4" font-family="Georgia" font-size="34">Your projects</text>
+<text x="250" y="119" fill="#9eafbd" font-family="Arial" font-size="14">A single place for the things you have launched.</text>
+<rect x="797" y="58" width="145" height="43" rx="8" fill="url(#accent)"/>
+<text x="869" y="85" text-anchor="middle" fill="#17202a" font-family="Arial" font-size="13" font-weight="bold">+ NEW PROJECT</text>
+<rect x="249" y="151" width="693" height="54" rx="9" fill="#101c29" stroke="#41556a"/>
+<circle cx="274" cy="178" r="7" fill="none" stroke="#91a2b1" stroke-width="2"/>
+<path d="M279 183l6 6" stroke="#91a2b1" stroke-width="2"/>
+<text x="296" y="184" fill="#8294a6" font-family="Arial" font-size="14">Search your projects</text>
+<rect x="825" y="165" width="96" height="27" rx="6" fill="#263a4d"/>
+<text x="873" y="183" text-anchor="middle" fill="#c6d0d8" font-family="Arial" font-size="12">All types</text>
+<g>
+ <rect x="249" y="231" width="330" height="166" rx="13" fill="url(#panel)" stroke="#52677a" stroke-opacity=".65"/>
+ <rect x="269" y="251" width="52" height="52" rx="10" fill="#38566b"/>
+ <path d="M281 289v-22h28v22M286 273h18M286 280h18" fill="none" stroke="#d8bd8a" stroke-width="2"/>
+ <text x="337" y="272" fill="#f1eadf" font-family="Arial" font-size="18">Portfolio website</text>
+ <text x="337" y="296" fill="#9eafbd" font-family="Arial" font-size="13">Website</text>
+ <rect x="270" y="329" width="93" height="25" rx="12" fill="#314b43"/>
+ <text x="316" y="346" text-anchor="middle" fill="#b9d6c3" font-family="Arial" font-size="11">ACTIVE</text>
+ <text x="270" y="377" fill="#d8bd8a" font-family="Arial" font-size="12">View project  ↗</text>
+ <rect x="599" y="231" width="343" height="166" rx="13" fill="url(#panel)" stroke="#52677a" stroke-opacity=".65"/>
+ <rect x="619" y="251" width="52" height="52" rx="10" fill="#38566b"/>
+ <path d="M632 289v-24l13-8 13 8v24zM639 289v-12h12v12" fill="none" stroke="#d8bd8a" stroke-width="2"/>
+ <text x="687" y="272" fill="#f1eadf" font-family="Arial" font-size="18">Roblox adventure</text>
+ <text x="687" y="296" fill="#9eafbd" font-family="Arial" font-size="13">Game</text>
+ <rect x="620" y="329" width="103" height="25" rx="12" fill="#314b43"/>
+ <text x="671" y="346" text-anchor="middle" fill="#b9d6c3" font-family="Arial" font-size="11">TEAM PROJECT</text>
+ <text x="620" y="377" fill="#d8bd8a" font-family="Arial" font-size="12">Manage access  ↗</text>
+ <rect x="249" y="416" width="330" height="166" rx="13" fill="url(#panel)" stroke="#52677a" stroke-opacity=".65"/>
+ <rect x="269" y="436" width="52" height="52" rx="10" fill="#38566b"/>
+ <rect x="281" y="448" width="28" height="28" rx="5" fill="none" stroke="#d8bd8a" stroke-width="2"/>
+ <path d="M285 455h20M285 462h20M285 469h12" stroke="#d8bd8a" stroke-width="2"/>
+ <text x="337" y="457" fill="#f1eadf" font-family="Arial" font-size="18">Companion app</text>
+ <text x="337" y="481" fill="#9eafbd" font-family="Arial" font-size="13">Mobile app</text>
+ <rect x="270" y="514" width="93" height="25" rx="12" fill="#3d3a2c"/>
+ <text x="316" y="531" text-anchor="middle" fill="#e1d0a9" font-family="Arial" font-size="11">IN PROGRESS</text>
+ <text x="270" y="564" fill="#d8bd8a" font-family="Arial" font-size="12">Edit details  ↗</text>
+ <rect x="599" y="416" width="343" height="166" rx="13" fill="url(#panel)" stroke="#52677a" stroke-opacity=".65"/>
+ <rect x="619" y="436" width="52" height="52" rx="10" fill="#38566b"/>
+ <path d="M632 476l8-16 8 10 8-18" fill="none" stroke="#d8bd8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="687" y="457" fill="#f1eadf" font-family="Arial" font-size="18">Creator toolkit</text>
+ <text x="687" y="481" fill="#9eafbd" font-family="Arial" font-size="13">SaaS</text>
+ <rect x="620" y="514" width="76" height="25" rx="12" fill="#314b43"/>
+ <text x="658" y="531" text-anchor="middle" fill="#b9d6c3" font-family="Arial" font-size="11">PRIVATE</text>
+ <text x="620" y="564" fill="#d8bd8a" font-family="Arial" font-size="12">View project  ↗</text>
+</g>
+<path d="M249 615h693" stroke="#52677a" stroke-opacity=".55"/>
+<text x="250" y="643" fill="#8294a6" font-family="Arial" font-size="11" letter-spacing="2">PROJECTS  ·  OWNERSHIP  ·  TEAM ACCESS</text>
 </svg>
