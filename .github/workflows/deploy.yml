@@ -19,6 +19,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate EMPIRE workspace and navigation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          from html.parser import HTMLParser
+          page = Path("workspace/index.html").read_text()
+          about = Path("about.html").read_text()
+          scripts = re.findall(r'<script type="module">(.*?)</script>', page, re.S)
+          assert len(scripts) == 1, "Expected exactly one workspace module script"
+          Path("/tmp/empire-workspace.mjs").write_text(scripts[0])
+          assert 'href="./workspace/"' in about, "Landing page is missing workspace navigation"
+          assert "href=\"./\"" not in about, "Landing page still contains a root-loop CTA"
+          for asset in re.findall(r"url\(['\"]?\.\.?/([^'\")]+)", about):
+              assert Path(asset).exists(), f"Missing local asset: {asset}"
+          class CheckHTML(HTMLParser):
+              pass
+          CheckHTML().feed(page)
+          print("Workspace HTML, local assets and landing-page links validated.")
+          PY
+          node --check /tmp/empire-workspace.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
