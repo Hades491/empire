@@ -7,8 +7,44 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#100d09;--panel:#19140e;--ink:#f3ead8;--muted:#a99d89;--gold:#c8a66a;--line:#8e704533;--green:#9cc49c;--red:#e28d7d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#60432255,transparent 40%),var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}.shell{max-width:1450px;margin:auto;padding:22px 25px 60px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:3px}.mark{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#f0d7a4;font:22px 'Playfair Display'}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.btn{border:1px solid #c8a66a66;background:transparent;color:#e8d4b1;padding:10px 14px;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.btn.primary{background:linear-gradient(135deg,#e9d3a8,#b18b50);color:#1a1208;border:0;font-weight:700}.muted{color:var(--muted)}.navwrap{position:relative}.navmenu{position:absolute;right:0;top:43px;min-width:190px;background:#19140e;border:1px solid #8e704566;border-radius:4px;padding:7px;z-index:10;box-shadow:0 12px 35px #0009}.navmenu a{display:block;color:#e8d4b1;text-decoration:none;padding:11px 12px;font-size:12px}.navmenu a:hover{background:#302516}.navmenu.hidden{display:none}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:10px}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:35px 0 23px}.head h1{font:500 clamp(32px,4vw,47px)/1.1 'Playfair Display';margin:10px 0}.head p{margin:0;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.metric,.panel{background:linear-gradient(145deg,#21190fdd,#15110c);border:1px solid var(--line);border-radius:5px;padding:20px;min-width:0}.metric strong{font:29px 'Playfair Display';display:block;color:#f0d7a4;margin:9px 0}.metric span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.metric small{font-size:10px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:13px;margin-top:14px}.layout.three{grid-template-columns:1fr 1fr 1fr}.panel h2{font:24px 'Playfair Display';margin:0 0 7px}.panel .sub{font-size:11px;color:var(--muted);margin:0 0 18px}.chartbox{height:270px;position:relative}.status{font-size:10px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}.notice{padding:12px 14px;border:1px solid var(--line);background:#17120c;color:#d7c5a2;border-radius:4px;margin:15px 0;line-height:1.55;font-size:12px}.notice.error{border-color:#a85b5077;color:#f0aaa0}.feedback{border-top:1px solid var(--line);padding:12px 0}.feedback b{font-size:12px}.feedback p{font-size:11px;color:#d7cbb8;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.feedback small{font-size:10px;color:var(--muted)}.category{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:11px}.category b{color:#e7c88e}.revenue{min-height:130px;display:flex;flex-direction:column;justify-content:center}.revenue .value{font:34px 'Playfair Display';color:#f0d7a4;margin:12px 0}.revenue .flag{font-size:10px;letter-spacing:1px;color:#d5b77f;text-transform:uppercase}.foot{margin-top:35px;padding-top:17px;border-top:1px solid var(--line);font-size:10px;color:#887a64;display:flex;justify-content:space-between}.hidden{display:none!important}@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}.layout,.layout.three{grid-template-columns:1fr 1fr}}@media(max-width:650px){.shell{padding:15px 12px 35px}.top{align-items:flex-start}.topright{gap:7px;flex-wrap:wrap;justify-content:flex-end}.head{display:block;margin:25px 0 18px}.head .btn{margin-top:16px;width:100%;justify-content:center}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:13px}.metric strong{font-size:24px}.metric span{font-size:8px;letter-spacing:.6px}.layout,.layout.three{grid-template-columns:1fr}.panel{padding:16px}.chartbox{height:230px}.foot{justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}}
-</style><link rel="stylesheet" href="../assets/monochrome.css">
-</head>
+
+/* EMPIRE — high-contrast editorial monochrome redesign */
+:root{color-scheme:light!important;--bg:#fff!important;--panel:#fff!important;--panel2:#f4f4f4!important;--ink:#090909!important;--muted:#555!important;--gold:#090909!important;--gold2:#000!important;--line:#111!important}
+html,body{background:#fff!important;color:#090909!important}
+body:before{opacity:0!important}
+*{border-radius:0!important}
+.top,.panel,.project,.stat,.cap,.story,.intro,.capabilities,.steps,.truth,.end,.question,.preview-panel,.live-preview,.notice,.authwrap,.form-card,.card,.section,.box,.response-card,.formrow,.answer,.field,.workspace-card,.modal,.sidebar,.toolbar{background:#fff!important;color:#090909!important;border-color:#111!important;box-shadow:none!important}
+input,textarea,select,.search,.url input,.field input,.field textarea,.field select{background:#fff!important;color:#090909!important;border:1px solid #111!important;border-radius:0!important}
+button,.btn,.button,.type-btn,.template{background:#fff!important;color:#090909!important;border:1.5px solid #111!important;box-shadow:none!important;border-radius:0!important;font-weight:700!important}
+button.primary,.btn.primary,.button.primary,#saveForm,.btn.black{background:#090909!important;color:#fff!important;border-color:#090909!important}
+a,.link,.toplinks a,.secondary{color:#090909!important}
+.eyebrow,.kicker,.num,.stat strong,.script,.hero-sub,.story-note,.cap .num,.step small,.eyebrow{color:#090909!important}
+.mark{border:2px solid #090909!important;color:#090909!important}
+.hero,.end,.story,.intro,.capabilities,.steps{background:#fff!important}
+.hero:after{background:linear-gradient(90deg,#fff,transparent 16%,transparent 84%,#fff),linear-gradient(0deg,#fff 0%,transparent 28%,#fff 100%)!important}
+.hero h1,.hero h1 span,.end h2{color:#090909!important;text-shadow:none!important}
+.hero-desc,.intro p,.story-copy p,.cap p,.step p,.truth p,.cap-head p{color:#444!important}
+.halo{border:1px solid #111!important;box-shadow:0 0 0 35px #1110,0 0 0 90px #1110!important}
+.frame{background:#fff!important;padding:0!important;border:2px solid #111!important;box-shadow:12px 12px 0 #111!important;transform:none!important}
+.frame:before{border:0!important}
+.art{filter:none!important;background-size:cover!important;background-position:center!important}
+.art:after{background:linear-gradient(0deg,#0004,transparent 55%)!important}
+.dust{opacity:0!important}
+.story-art{background:#f4f4f4!important;border:2px solid #111!important;box-shadow:12px 12px 0 #111!important}
+.story-art:before{border:1px solid #111!important}
+.cap{border:1px solid #111!important;background:#fff!important;transition:transform .2s,background .2s!important}
+.cap:hover{background:#f2f2f2!important;border-color:#111!important;transform:translate(-3px,-3px)!important;box-shadow:5px 5px 0 #111!important}
+.truth .status,.live,.preview-tag{border:1px solid #111!important;color:#111!important;background:#fff!important}
+.end{background:#fff!important;border-top:2px solid #111!important}
+.button:hover,button:hover,.btn:hover{filter:none!important;background:#eee!important;color:#111!important;transform:translate(-2px,-2px)!important;box-shadow:3px 3px 0 #111!important}
+button.primary:hover,.btn.primary:hover,#saveForm:hover{background:#333!important;color:#fff!important}
+.notice.error,.error{color:#a11!important}.notice.success{color:#175c25!important}
+.scroll{color:#111!important;border-bottom:1px solid #111!important}
+footer{color:#555!important;border-color:#111!important}
+h1,h2,h3,.section-title{letter-spacing:-.04em!important}
+.top{border-bottom:2px solid #111!important}
+
+</style></head>
 <body><div class="shell">
 <header class="top"><a class="brand" href="./index.html"><span class="mark">E</span><span>EMPIRE</span></a><div class="topright"><span id="liveStatus" class="status"><i class="dot"></i> Connecting data</span><div class="navwrap"><button id="menuBtn" class="btn" aria-label="Open dashboard menu">☰ Menu</button><div id="menu" class="navmenu hidden"><a href="./index.html">Products workspace</a><a id="audienceLink" href="#">Audience & Forms</a><a id="overviewLink" href="#">Product overview</a></div></div><button id="signOut" class="btn">Sign out</button></div></header>
 <section class="head"><div><div class="eyebrow">EMPIRE / Product Intelligence</div><h1 id="productName">Loading product…</h1><p id="productMeta">Authenticating and fetching your product data</p></div><a id="feedbackLink" class="btn primary" target="_blank">↗ Open feedback form</a></section>
