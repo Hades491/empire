@@ -71,7 +71,7 @@ async function init(){if(!pid){msg('No product selected. Open this page from a p
 function updateConnectionAdvice(){
  const value=$('environmentChoice').value;
  const advice={
-  'Not sure yet':'That's fine. Ask whoever builds or maintains your product whether it can send an HTTPS request. If it can, EMPIRE can receive activity using the shared event format.',
+  'Not sure yet':"That's fine. Ask whoever builds or maintains your product whether it can send an HTTPS request. If it can, EMPIRE can receive activity using the shared event format.",
   'Browser':'Easiest option: create a product key below and copy the browser snippet. Add it once to the shared layout of your product, then publish. The snippet records browser page views.',
   'Mobile app':'Your app can send the same HTTPS event request using its networking tools. For trusted events such as verified signups or purchases, send them from your own server instead of exposing a key in the app.',
   'Game or interactive app':'Your game or interactive product can send the same HTTPS request through its networking or HTTP feature. Use a stable anonymous visitor ID. A developer may need to add this connection.',
