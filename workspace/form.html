@@ -204,6 +204,13 @@ hr,.divider,.section-heading,.footer,.top{border-color:#d9e1da!important}
 .preview-required{color:#a56f63!important}
 .field input,.field select,.field textarea,.preview-question input,.preview-question select,.preview-question textarea{accent-color:#718879!important}
 
+
+
+/* Form and workspace surfaces: remove legacy black framing */
+html,body{background:#f4f5f0!important;color:#39443d!important}
+.wrap,.shell,.workspace,.main,.content,.page,.builder,.form-builder,.section-wrap{background:#f4f5f0!important}
+.panel,.form-card,.question,.card,.modal,.workspace-card,.preview-panel,.live-preview,.toolbar,.sidebar,.response-card,.metric,.project{border-color:#d9e1da!important;box-shadow:0 4px 16px rgba(58,75,63,.045)!important}
+.field,.formrow,.form-row,.answer,.option,.question-row{border-color:transparent!important;box-shadow:none!important}
 </style></head><body><div class="wrap"><div class="eyebrow">EMPIRE / Audience feedback</div><section class="panel"><h1 id="title">Loading form…</h1><p id="desc"></p><div id="notice" class="notice hidden"></div><form id="form"></form><div id="done" class="hidden"><h2>Response received.</h2><p>Thanks — your feedback has been recorded.</p></div></section><p style="text-align:center;font-size:10px">Powered by EMPIRE · No account required</p></div><script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.89.0';const s=createClient('https://mvriklubjerxykzpgcyn.supabase.co','sb_publishable_eRXhs6aSPHt7iQqJDyt4Mw_YzT15BYO');const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('id'),UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;function notice(t){$('notice').textContent=t;$('notice').classList.remove('hidden')}function esc(t=''){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getVisitor(){let v=localStorage.getItem('empire_form_visitor');if(!v){v=crypto.randomUUID();localStorage.setItem('empire_form_visitor',v)}return v}
