@@ -138,6 +138,89 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
 .btn.primary:hover,.button.primary:hover,button.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
 .loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
 
+
+/* EMPIRE — calmer workspace insight cards */
+.insight-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;
+  margin:28px 0 44px!important;
+}
+.insight-card{
+  position:relative;
+  overflow:hidden;
+  min-height:250px!important;
+  padding:25px 24px 22px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start;
+  gap:0;
+  background:#fbfcfa!important;
+  background-image:none!important;
+  border:1px solid #dce4de!important;
+  border-top:3px solid #9aafa2!important;
+  border-radius:5px!important;
+  box-shadow:0 5px 18px rgba(58,78,66,.045)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.insight-card:hover{
+  transform:translateY(-3px);
+  border-color:#bdcec2!important;
+  border-top-color:#718f7e!important;
+  box-shadow:0 10px 24px rgba(58,78,66,.09)!important;
+}
+.insight-card .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  color:#71877b!important;
+  background:#edf3ee!important;
+  border:1px solid #e1eae3!important;
+  border-radius:3px;
+  padding:6px 9px;
+  font-size:9px!important;
+  font-weight:700;
+  letter-spacing:1.25px;
+}
+.insight-card h2{
+  color:#35413a!important;
+  font:600 24px/1.2 'DM Sans',sans-serif!important;
+  letter-spacing:-.65px;
+  margin:22px 0 10px!important;
+}
+.insight-card p{
+  color:#68746d!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+  margin:0 0 22px!important;
+  max-width:38ch;
+}
+.insight-card .status-note{
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  margin-top:auto!important;
+  padding:8px 10px!important;
+  border:1px solid #e1e8e2!important;
+  border-radius:3px!important;
+  background:#f0f4f0!important;
+  color:#687c70!important;
+  font-size:9px!important;
+  font-weight:600;
+  letter-spacing:.45px!important;
+  line-height:1.4;
+  text-transform:none!important;
+}
+@media(max-width:760px){
+  .insight-grid{grid-template-columns:1fr!important;gap:11px!important;margin:22px 0 34px!important}
+  .insight-card{min-height:0!important;padding:20px!important}
+  .insight-card h2{font-size:22px!important;margin:16px 0 8px!important}
+  .insight-card p{max-width:none;margin-bottom:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .insight-card{transition:none!important}
+  .insight-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
