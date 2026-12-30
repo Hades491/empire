@@ -138,6 +138,17 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
 .btn.primary:hover,.button.primary:hover,button.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
 .loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
 
+
+/* Three-step marquee: one real card visible at a time, no duplicated slides */
+.step-marquee{width:min(760px,100%);margin:0 auto;overflow:hidden;border:1.5px solid #080808;background:#f8f7f4;position:relative}
+.step-grid{display:flex;width:300%;border:0;transition:transform .75s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.step-grid .step{flex:0 0 33.333333%;width:33.333333%;min-height:220px;padding:36px clamp(24px,6vw,64px);border:0!important;display:flex;flex-direction:column;justify-content:center;background:#f8f7f4}
+.step-grid .step small{font-weight:800;color:#080808!important;letter-spacing:2.5px}
+.step-grid .step h3{font:700 clamp(27px,4vw,38px)/1.1 var(--display);color:#080808;margin:20px 0 12px}
+.step-grid .step p{max-width:540px;color:#303030!important;font:16px/1.7 var(--serif)}
+@media(max-width:760px){.step-grid .step{min-height:210px;padding:28px 22px}.step-grid .step h3{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.step-grid{transition:none}}
+
 </style>
 </head>
 <body>
@@ -162,10 +173,12 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
 <article class="cap reveal"><div class="num">05 / PRIVATE</div><h3>Share access carefully</h3><p>Sign in to manage your private workspace and invite collaborators with appropriate project access.</p></article>
 <article class="cap reveal"><div class="num">06 / COLLABORATE</div><h3>Keep projects in one place</h3><p>Search and filter your project directory as your portfolio grows.</p></article>
 </div></section>
-<section class="steps"><div class="steps-head reveal"><div class="kicker">How you use EMPIRE</div><h2 class="section-title">Get started<br><em>in three simple steps.</em></h2></div><div class="step-grid">
-<article class="step reveal"><small>STEP 01</small><h3>Sign in</h3><p>Use your Google account to create or access your EMPIRE workspace.</p></article>
-<article class="step reveal"><small>STEP 02</small><h3>Add what you have built</h3><p>Add your game, website, app or digital product to your workspace.</p></article>
-<article class="step reveal"><small>STEP 03</small><h3>Invite collaborators</h3><p>Connect website tracking or publish an audience form to start collecting real signals from users.</p></article>
+<section class="steps"><div class="steps-head reveal"><div class="kicker">How you use EMPIRE</div><h2 class="section-title">Get started<br><em>in three simple steps.</em></h2></div><div class="step-marquee" aria-label="Three steps to get started with EMPIRE">
+<div class="step-grid" id="empireStepsTrack">
+<article class="step"><small>STEP 01</small><h3>Sign in</h3><p>Use your Google account to create or access your EMPIRE workspace.</p></article>
+<article class="step"><small>STEP 02</small><h3>Add what you have built</h3><p>Add your game, website, app or digital product to your workspace.</p></article>
+<article class="step"><small>STEP 03</small><h3>Invite collaborators</h3><p>Connect website tracking or publish an audience form to start collecting real signals from users.</p></article>
+</div>
 </div></section>
 <section class="truth reveal"><div class="kicker">Know what EMPIRE does — and does not do</div><h2 class="section-title">Product insights,<br><em>not made-up metrics.</em></h2><p>EMPIRE does not build or host your product, and analytics only appear after you connect tracking and collect real activity. Signup events depend on your own product sending them; EMPIRE cannot infer verified accounts or revenue from page views. Audience forms block repeat submissions from the same browser identifier, but anonymous forms cannot guarantee one response per human. We show collected data — not invented numbers.</p><div class="status">Current features · Project hub, event analytics & audience forms</div></section>
 <section class="end"><div class="script">Your work deserves a home.</div><h2>Make it yours.</h2><a class="button" href="./workspace/">Enter EMPIRE workspace ↗</a><footer><span>© EMPIRE</span><span>BUILD · CONTROL · SCALE</span><span><a href="./workspace/">Enter workspace</a></span></footer></section>
@@ -184,6 +197,26 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 })();
 </script>
+
+<script>
+(function(){
+ const track=document.getElementById('empireStepsTrack');
+ if(!track)return;
+ const slides=track.querySelectorAll('.step');
+ if(slides.length!==3)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=0;
+ function showNext(){active=(active+1)%3;track.style.transform='translateX(-'+(active*33.333333)+'%)';}
+ if(!reduced){let timer=setInterval(showNext,3200);
+  const frame=track.closest('.step-marquee');
+  frame.addEventListener('mouseenter',()=>clearInterval(timer));
+  frame.addEventListener('mouseleave',()=>{clearInterval(timer);timer=setInterval(showNext,3200);});
+  frame.addEventListener('focusin',()=>clearInterval(timer));
+  frame.addEventListener('focusout',()=>{clearInterval(timer);timer=setInterval(showNext,3200);});
+ }
+})();
+</script>
+
 <script src="./assets/page-transition.js" defer></script>
 </body>
 </html>
