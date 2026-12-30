@@ -72,8 +72,44 @@
 
 .dashboard{display:grid;gap:18px}.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.dash-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{background:#100d09;border:1px solid var(--line);padding:16px}.metric strong{display:block;font:27px 'Playfair Display';color:#f0d7a4}.metric span{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.dash-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.dash-panel{background:#100d09;border:1px solid var(--line);padding:18px;min-width:0}.dash-panel h3{font:21px 'Playfair Display';margin:0 0 13px}.feedback-item{padding:13px 0;border-top:1px solid var(--line)}.feedback-item p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7cbb8;font-size:12px;line-height:1.6}.feedback-item small{color:var(--muted)}.copybox{width:100%;min-height:80px;background:#080705;color:#e8d4b1;border:1px solid var(--line);padding:10px;font:11px monospace;resize:vertical}.form-public{max-width:650px;margin:50px auto}.form-public .panel{padding:28px}.dash-action{display:flex;gap:8px;flex-wrap:wrap}.bar-row{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;margin:9px 0;font-size:11px}.bar{height:8px;background:#302516;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9d7843,#e5c78e)}@media(max-width:700px){.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns{grid-template-columns:1fr}.form-public{margin:28px auto}.form-public .panel{padding:19px}}
 
+
+/* EMPIRE — high-contrast editorial monochrome redesign */
+:root{color-scheme:light!important;--bg:#fff!important;--panel:#fff!important;--panel2:#f4f4f4!important;--ink:#090909!important;--muted:#555!important;--gold:#090909!important;--gold2:#000!important;--line:#111!important}
+html,body{background:#fff!important;color:#090909!important}
+body:before{opacity:0!important}
+*{border-radius:0!important}
+.top,.panel,.project,.stat,.cap,.story,.intro,.capabilities,.steps,.truth,.end,.question,.preview-panel,.live-preview,.notice,.authwrap,.form-card,.card,.section,.box,.response-card,.formrow,.answer,.field,.workspace-card,.modal,.sidebar,.toolbar{background:#fff!important;color:#090909!important;border-color:#111!important;box-shadow:none!important}
+input,textarea,select,.search,.url input,.field input,.field textarea,.field select{background:#fff!important;color:#090909!important;border:1px solid #111!important;border-radius:0!important}
+button,.btn,.button,.type-btn,.template{background:#fff!important;color:#090909!important;border:1.5px solid #111!important;box-shadow:none!important;border-radius:0!important;font-weight:700!important}
+button.primary,.btn.primary,.button.primary,#saveForm,.btn.black{background:#090909!important;color:#fff!important;border-color:#090909!important}
+a,.link,.toplinks a,.secondary{color:#090909!important}
+.eyebrow,.kicker,.num,.stat strong,.script,.hero-sub,.story-note,.cap .num,.step small,.eyebrow{color:#090909!important}
+.mark{border:2px solid #090909!important;color:#090909!important}
+.hero,.end,.story,.intro,.capabilities,.steps{background:#fff!important}
+.hero:after{background:linear-gradient(90deg,#fff,transparent 16%,transparent 84%,#fff),linear-gradient(0deg,#fff 0%,transparent 28%,#fff 100%)!important}
+.hero h1,.hero h1 span,.end h2{color:#090909!important;text-shadow:none!important}
+.hero-desc,.intro p,.story-copy p,.cap p,.step p,.truth p,.cap-head p{color:#444!important}
+.halo{border:1px solid #111!important;box-shadow:0 0 0 35px #1110,0 0 0 90px #1110!important}
+.frame{background:#fff!important;padding:0!important;border:2px solid #111!important;box-shadow:12px 12px 0 #111!important;transform:none!important}
+.frame:before{border:0!important}
+.art{filter:none!important;background-size:cover!important;background-position:center!important}
+.art:after{background:linear-gradient(0deg,#0004,transparent 55%)!important}
+.dust{opacity:0!important}
+.story-art{background:#f4f4f4!important;border:2px solid #111!important;box-shadow:12px 12px 0 #111!important}
+.story-art:before{border:1px solid #111!important}
+.cap{border:1px solid #111!important;background:#fff!important;transition:transform .2s,background .2s!important}
+.cap:hover{background:#f2f2f2!important;border-color:#111!important;transform:translate(-3px,-3px)!important;box-shadow:5px 5px 0 #111!important}
+.truth .status,.live,.preview-tag{border:1px solid #111!important;color:#111!important;background:#fff!important}
+.end{background:#fff!important;border-top:2px solid #111!important}
+.button:hover,button:hover,.btn:hover{filter:none!important;background:#eee!important;color:#111!important;transform:translate(-2px,-2px)!important;box-shadow:3px 3px 0 #111!important}
+button.primary:hover,.btn.primary:hover,#saveForm:hover{background:#333!important;color:#fff!important}
+.notice.error,.error{color:#a11!important}.notice.success{color:#175c25!important}
+.scroll{color:#111!important;border-bottom:1px solid #111!important}
+footer{color:#555!important;border-color:#111!important}
+h1,h2,h3,.section-title{letter-spacing:-.04em!important}
+.top{border-bottom:2px solid #111!important}
+
 </style>
-<link rel="stylesheet" href="../assets/monochrome.css">
 </head>
 <body>
 <div class="shell">
