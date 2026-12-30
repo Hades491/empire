@@ -1,0 +1,2 @@
+alter table public.product_events drop constraint if exists product_events_event_name_check;
+alter table public.product_events add constraint product_events_event_name_check check(event_name ~ '^[A-Za-z0-9_.:-]{1,80}$');
