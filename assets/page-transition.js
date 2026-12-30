@@ -3,19 +3,19 @@
   window.__empirePageTransition = true;
   const style = document.createElement('style');
   style.textContent = `
-    #empire-page-loader{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#f1f0ec;border-top:3px solid #080808;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+    #empire-page-loader{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#f4f5f0;border-top:3px solid #718879;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
     #empire-page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     #empire-page-loader .loader-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
-    #empire-page-loader .loader-mark{font:700 17px Arial,sans-serif;letter-spacing:4px;color:#090909}
+    #empire-page-loader .loader-mark{font:700 17px Arial,sans-serif;letter-spacing:4px;color:#39483f}
     #empire-page-loader .loader-mark span{color:#090909}
-    #empire-page-loader .loader-ring{width:36px;height:36px;border:2px solid #1113;border-top-color:#111;border-right-color:#111;border-radius:0;animation:empire-spin .75s linear infinite}
-    #empire-page-loader .loader-caption{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#555}
+    #empire-page-loader .loader-ring{width:36px;height:36px;border:2px solid #d9e2da;border-top-color:#718879;border-right-color:#718879;border-radius:0;animation:empire-spin .75s linear infinite}
+    #empire-page-loader .loader-caption{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#6c786f}
     @keyframes empire-spin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){#empire-page-loader{transition:none}#empire-page-loader .loader-ring{animation-duration:1.8s}}
   `;
   document.head.appendChild(style);
   const hoverStyle=document.createElement('style');
-  hoverStyle.textContent="\n    .empire-hover-shift{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease!important;background-color:var(--empire-hover-tint)!important;color:#080808!important;border-color:#080808!important;box-shadow:4px 4px 0 #080808!important}\n    .empire-hover-shift :where(h1,h2,h3,h4,p,span,small,strong,label){color:#080808!important}\n    @media(prefers-reduced-motion:reduce){.empire-hover-shift{transition:none!important}}\n";
+  hoverStyle.textContent="\n    :where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.nav-item,.tab,.status-note,.feature-card){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}\n    :where(button,.btn,.button):hover{background-color:#eaf0eb!important;border-color:#a9bcae!important;color:#39483f!important}\n    :where(.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card):hover{border-color:#b9c9bd!important;box-shadow:0 8px 22px rgba(65,85,71,.08)!important}\n    @media(prefers-reduced-motion:reduce){:where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card){transition:none!important}}\n";
   document.head.appendChild(hoverStyle);
   const overlay=document.createElement('div');
   overlay.id='empire-page-loader';
@@ -40,36 +40,5 @@
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='none';observer.unobserve(entry.target)}}),{threshold:.08});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>{el.style.opacity='1';el.style.transform='none'});
   const floatTargets=document.querySelectorAll('[data-float],.story-art');let framePending=false;const parallax=()=>{if(framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;floatTargets.forEach((el,i)=>{const rect=el.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;const offset=Math.max(-14,Math.min(14,(rect.top-innerHeight*.5)*-.02*(i%2?1:-1)));el.style.translate='0 '+offset+'px'})})};addEventListener('scroll',parallax,{passive:true});parallax();
 
-
-  // A restrained colour-shift activates only after a sustained 5-second hover.
-  const hoverTargets='button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.nav-item,.tab,.status-note,.feature-card';
-  const hoverColours=['#e8e4f5','#dceaf4','#e1eee4','#f2e5d8','#f2edcf'];
-  const hoverTimers=new WeakMap();
-  function stopHoverShift(el){
-    const state=hoverTimers.get(el);
-    if(state){clearTimeout(state.start);clearInterval(state.cycle);hoverTimers.delete(el);}
-    el.classList.remove('empire-hover-shift');
-    el.style.removeProperty('--empire-hover-tint');
-  }
-  document.addEventListener('pointerover',event=>{
-    const el=event.target.closest?.(hoverTargets);
-    if(!el||el.contains(event.relatedTarget))return;
-    stopHoverShift(el);
-    const state={start:setTimeout(()=>{
-      let index=0;
-      el.style.setProperty('--empire-hover-tint',hoverColours[index]);
-      el.classList.add('empire-hover-shift');
-      state.cycle=setInterval(()=>{
-        index=(index+1)%hoverColours.length;
-        el.style.setProperty('--empire-hover-tint',hoverColours[index]);
-      },1250);
-    },5000),cycle:null};
-    hoverTimers.set(el,state);
-  },true);
-  document.addEventListener('pointerout',event=>{
-    const el=event.target.closest?.(hoverTargets);
-    if(!el||el.contains(event.relatedTarget))return;
-    stopHoverShift(el);
-  },true);
 
 })();
