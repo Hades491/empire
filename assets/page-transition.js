@@ -35,7 +35,7 @@
     leaving=true;overlay.classList.remove('is-hidden');
   },true);
   window.addEventListener('pageshow',()=>{leaving=false;setTimeout(hide,160)});
-  const revealTargets=document.querySelectorAll('.panel,.project,.metric,.insight-card,.cap,.step,.story-art,.story-copy,.intro,.truth,.head,.hero-row');
+  const revealTargets=document.querySelectorAll('.panel,.project,.metric,.insight-card,.cap,.story-art,.story-copy,.intro,.truth,.head,.hero-row');
   revealTargets.forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .65s ease,transform .65s ease';el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms'});
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='none';observer.unobserve(entry.target)}}),{threshold:.08});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>{el.style.opacity='1';el.style.transform='none'});
   const floatTargets=document.querySelectorAll('[data-float],.story-art');let framePending=false;const parallax=()=>{if(framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;floatTargets.forEach((el,i)=>{const rect=el.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;const offset=Math.max(-14,Math.min(14,(rect.top-innerHeight*.5)*-.02*(i%2?1:-1)));el.style.translate='0 '+offset+'px'})})};addEventListener('scroll',parallax,{passive:true});parallax();
