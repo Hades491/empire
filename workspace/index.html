@@ -474,7 +474,7 @@ function loadPersonalization(){
  const form=$('personalizeForm');
  for(const key of ['experience','stage','goal','kind','environment'])if(prefs[key]&&form.elements[key])form.elements[key].value=prefs[key];
  const saved=!!prefs.saved_at;
- $('personalizeTitle').textContent=saved?'Your workspace is personalised.':'Let's make EMPIRE easier to use.';
+ $('personalizeTitle').textContent=saved?'Your workspace is personalised.':"Let's make EMPIRE easier to use.";
  $('personalizeDescription').textContent=saved?'Your guidance level and goals are saved to your account. Change them whenever you need.':'Tell us what you are building and how much guidance you want. You can change this any time.';
  $('personalizeForm').querySelector('button[type=submit]').textContent=saved?'Update preferences':'Save my preferences';
 }
