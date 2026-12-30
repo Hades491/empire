@@ -73,6 +73,57 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
 .btn.primary:hover,.button.primary:hover,button.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
 .loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
 
+
+/* EMPIRE — dashboard menu refresh */
+.navwrap{position:relative;z-index:30}
+#menuBtn{
+  background:#f8f7f3!important;
+  color:#46534b!important;
+  border:1px solid #d6dfd8!important;
+  box-shadow:none!important;
+  font-weight:600;
+}
+#menuBtn:hover,#menuBtn[aria-expanded="true"]{
+  background:#edf2ed!important;
+  border-color:#b9c9bd!important;
+  color:#35483c!important;
+}
+.navmenu{
+  min-width:236px!important;
+  padding:7px!important;
+  margin-top:5px;
+  background:#fbfcf9!important;
+  border:1px solid #d7e0d9!important;
+  border-radius:6px!important;
+  box-shadow:0 12px 30px rgba(45,65,52,.13)!important;
+}
+.navmenu a{
+  display:flex!important;
+  align-items:center;
+  min-height:43px;
+  padding:11px 13px!important;
+  margin:2px 0;
+  color:#46534b!important;
+  background:transparent!important;
+  border:1px solid transparent;
+  border-radius:4px!important;
+  font-size:12px!important;
+  font-weight:600;
+  line-height:1.4;
+  text-decoration:none!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.navmenu a:hover,.navmenu a:focus-visible{
+  color:#31483a!important;
+  background:#edf3ee!important;
+  border-color:#dce7de!important;
+  outline:none;
+}
+.navmenu a:focus-visible{outline:2px solid #91a99a;outline-offset:1px}
+.navmenu.hidden{display:none!important}
+@media(max-width:560px){
+  .navmenu{right:0;min-width:min(236px,calc(100vw - 28px))!important}
+}
 </style></head>
 <body><div class="shell">
 <header class="top"><a class="brand" href="./index.html"><span class="mark">E</span><span>EMPIRE</span></a><div class="topright"><span id="liveStatus" class="status"><i class="dot"></i> Connecting data</span><div class="navwrap"><button id="menuBtn" class="btn" aria-label="Open dashboard menu">☰ Menu</button><div id="menu" class="navmenu hidden"><a href="./index.html">Products workspace</a><a id="audienceLink" href="#">Audience feedback & forms</a><a id="overviewLink" href="#">Product overview</a></div></div><button id="signOut" class="btn">Sign out</button></div></header>
