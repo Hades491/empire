@@ -50,6 +50,20 @@ button.primary,.btn.primary,.button.primary,#saveForm,.btn.black{background:#080
 .cap:hover,.button:hover,button:hover,.btn:hover{background:#deddd8!important;color:#080808!important;box-shadow:4px 4px 0 #080808!important}
 button.primary:hover,.btn.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* EMPIRE — remove remaining gold/brown accents across every page */
+:root{color-scheme:light!important;--gold:#080808!important;--gold2:#080808!important;--bg:#f1f0ec!important;--panel:#f8f7f4!important;--panel2:#e7e6e1!important;--ink:#080808!important;--muted:#393939!important;--line:#080808!important}
+.insight-card,.status-note,.feature-card,.status-pill,.setup-note,.integration-note{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important;box-shadow:none!important}
+.insight-card h2,.insight-card .eyebrow,.insight-card p,.insight-card .status-note,.status-note,.feature-card h2,.feature-card p{color:#080808!important}
+.insight-card,.feature-card{background-image:none!important}
+.status-note,.status-pill,.live,.preview-tag,.truth .status{background:#e7e6e1!important;border:1.5px solid #080808!important;color:#080808!important}
+.eyebrow,.kicker,.num,.step small,.story-note,.script,.hero-sub,.mark,.brand-mark{color:#080808!important}
+.btn,.button,.primary,.type-btn,.template{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important}
+.btn.primary,.button.primary,button.primary,#saveForm,.btn.black{background:#080808!important;color:#f8f7f4!important}
+button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:hover{background:#deddd8!important;color:#080808!important}
+.btn.primary:hover,.button.primary:hover,button.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
+.loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
+
 </style></head><body><div class="wrap"><div class="eyebrow">EMPIRE / Audience feedback</div><section class="panel"><h1 id="title">Loading form…</h1><p id="desc"></p><div id="notice" class="notice hidden"></div><form id="form"></form><div id="done" class="hidden"><h2>Response received.</h2><p>Thanks — your feedback has been recorded.</p></div></section><p style="text-align:center;font-size:10px">Powered by EMPIRE · No account required</p></div><script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.89.0';const s=createClient('https://mvriklubjerxykzpgcyn.supabase.co','sb_publishable_eRXhs6aSPHt7iQqJDyt4Mw_YzT15BYO');const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('id'),UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;function notice(t){$('notice').textContent=t;$('notice').classList.remove('hidden')}function esc(t=''){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getVisitor(){let v=localStorage.getItem('empire_form_visitor');if(!v){v=crypto.randomUUID();localStorage.setItem('empire_form_visitor',v)}return v}
