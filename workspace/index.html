@@ -369,6 +369,34 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
 .wrap,.shell,.workspace,.main,.content,.page,.builder,.form-builder,.section-wrap{background:#f4f5f0!important}
 .panel,.form-card,.question,.card,.modal,.workspace-card,.preview-panel,.live-preview,.toolbar,.sidebar,.response-card,.metric,.project{border-color:#d9e1da!important;box-shadow:0 4px 16px rgba(58,75,63,.045)!important}
 .field,.formrow,.form-row,.answer,.option,.question-row{border-color:transparent!important;box-shadow:none!important}
+ 
+/* Beginner-friendly workspace and richer empty states */
+.welcome-panel,.start-panel,.help-panel{background:#fbfcf8;border:1px solid #d9e1da;box-shadow:0 8px 24px rgba(58,75,63,.045);margin:22px 0;padding:24px;display:grid;gap:22px}
+.welcome-panel{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);align-items:start;border-top:3px solid #718879}
+.welcome-copy h2,.start-heading h2,.help-panel h2{font:600 23px/1.2 'DM Sans',sans-serif;margin:10px 0;color:#39443d}
+.welcome-copy p,.start-heading p,.help-panel>div>p{font-size:12px;line-height:1.75;color:#6c786f;max-width:48ch}
+.personalize-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.personalize-form label{display:grid;gap:7px;font-size:11px;font-weight:600;color:#526057}
+.personalize-form select{width:100%;min-height:42px;padding:9px 10px}
+.personalize-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#personalizeStatus{font-size:11px;color:#617968}
+.start-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}
+.start-heading h2{margin-bottom:6px}
+.progress-label{white-space:nowrap;padding:8px 11px;background:#edf2ed;color:#526b5b;border:1px solid #d5e1d7;font-size:10px;font-weight:700}
+.start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.start-card{padding:18px;border:1px solid #d9e1da;background:#f7f9f5;display:flex;flex-direction:column;align-items:flex-start;min-height:190px}
+.step-number{font-size:10px;letter-spacing:1.5px;color:#718879;font-weight:700}
+.start-card h3{font-size:16px;margin:16px 0 8px}
+.start-card p{font-size:11px;line-height:1.7;color:#6c786f;margin:0 0 16px;flex:1}
+.start-card .btn{font-size:11px;text-decoration:none}
+.help-panel{grid-template-columns:minmax(190px,.55fr) minmax(0,1.45fr);align-items:start}
+.help-list{display:grid;gap:0;border-top:1px solid #d9e1da}
+.help-list details{border-bottom:1px solid #d9e1da;padding:13px 2px}
+.help-list summary{cursor:pointer;font-size:12px;font-weight:600;color:#435449;list-style:none}
+.help-list summary:after{content:'+';float:right;color:#718879;font-size:16px}
+.help-list details[open] summary:after{content:'−'}
+.help-list p{font-size:11px;line-height:1.7;color:#6c786f;margin:10px 20px 0 0}
+@media(max-width:760px){.welcome-panel,.help-panel{grid-template-columns:1fr;padding:18px}.personalize-form{grid-template-columns:1fr}.start-grid{grid-template-columns:1fr}.start-heading{align-items:flex-start;flex-direction:column}.start-card{min-height:0}}
 </style>
 </head>
 <body>
@@ -382,7 +410,34 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
 </section>
 <section id="publicFeedbackView" class="form-public hidden"></section>
 <main id="appView" class="hidden">
-<div class="hero-row"><div><div class="eyebrow">EMPIRE / Product intelligence</div><h1 class="heading">Know your users.</h1><p class="muted">A single place to understand feedback, product activity and growth.</p></div><button id="addProject" class="btn primary">＋ Add product</button></div>
+<div class="hero-row"><div><div class="eyebrow">EMPIRE / Product intelligence</div><h1 class="heading">Your product command centre.</h1><p class="muted">Understand what people do, what they say, and what to improve next.</p></div><button id="addProject" class="btn primary">＋ Add product</button></div>
+<section class="welcome-panel" id="personalizePanel">
+ <div class="welcome-copy"><div class="eyebrow">YOUR WORKSPACE, YOUR WAY</div><h2 id="personalizeTitle">Let's make EMPIRE easier to use.</h2><p id="personalizeDescription">Tell us what you're building and how much guidance you want. You can change this any time.</p></div>
+ <form id="personalizeForm" class="personalize-form">
+  <label>How familiar are you with product tools?<select name="experience"><option value="Beginner">Beginner — explain things simply</option><option value="Intermediate">Intermediate — I know the basics</option><option value="Advanced">Advanced — show me full controls</option></select></label>
+  <label>What stage is your product at?<select name="stage"><option value="Building">I'm still building it</option><option value="Launched">It's already launched</option><option value="Growing">It already has users</option></select></label>
+  <label>What do you want help with first?<select name="goal"><option value="Understand my audience">Understand my audience</option><option value="Improve my product">Improve my product</option><option value="Track product activity">Track product activity</option><option value="Collect feedback">Collect feedback</option><option value="Grow my product">Grow my product</option></select></label>
+  <label>What are you creating?<select name="kind"><option value="Digital product">A digital product</option><option value="Physical product">A physical product</option><option value="Other">Something else</option></select></label>
+  <div class="personalize-actions"><button class="btn primary" type="submit">Save my preferences</button><span id="personalizeStatus" role="status"></span></div>
+ </form>
+</section>
+<section class="start-panel">
+ <div class="start-heading"><div><div class="eyebrow">A SIMPLE START</div><h2>Your next steps</h2><p class="muted">You don't need technical experience. Follow these steps at your own pace.</p></div><span class="progress-label" id="setupProgress">0 of 3 complete</span></div>
+ <div class="start-grid">
+  <article class="start-card"><span class="step-number">01</span><h3>Add your product</h3><p>Give EMPIRE a name for the product you want to understand. You can add a link later.</p><button class="btn" id="startAdd">Add a product</button></article>
+  <article class="start-card"><span class="step-number">02</span><h3>Connect activity</h3><p>Choose the connection method that fits your product. We'll guide you through it.</p><a class="btn" id="startConnect" href="#projectGrid">Choose a product first</a></article>
+  <article class="start-card"><span class="step-number">03</span><h3>Hear from your audience</h3><p>Create a short feedback form or ask people what they need.</p><a class="btn" id="startAudience" href="#projectGrid">Choose a product first</a></article>
+ </div>
+</section>
+<section class="help-panel">
+ <div><div class="eyebrow">EMPIRE GUIDE</div><h2>Need a hand?</h2><p class="muted">Short answers to the questions people usually have when starting out.</p></div>
+ <div class="help-list">
+  <details><summary>What is a product in EMPIRE?</summary><p>Anything you're building or managing. EMPIRE helps you understand its activity, collect feedback and make improvements.</p></details>
+  <details><summary>Do I need coding experience?</summary><p>No. You can create a product, manage feedback and use audience forms without coding. Some activity integrations may require a developer or a technical setup.</p></details>
+  <details><summary>Why do my analytics show zero?</summary><p>EMPIRE only displays activity it has actually received. Add the correct connection to your product and send a test event. Zero means no events have been received for the selected period—not necessarily that nobody uses your product.</p></details>
+  <details><summary>What if my product isn't browser-based?</summary><p>Open Product API & keys from its dashboard. The same event format can be sent from mobile, game, or backend environments that support HTTPS requests.</p></details>
+ </div>
+</section>
 <div class="stats"><div class="stat"><strong id="totalProjects">0</strong><span>Products</span></div><div class="stat"><strong id="ownedProjects">0</strong><span>Your products</span></div><div class="stat"><strong id="sharedProjects">0</strong><span>Shared access</span></div></div>
 <section class="insight-grid" id="feedbackOverview"><article class="insight-card"><div class="eyebrow">01 / Feedback</div><h2>Hear from your users.</h2><p>Collect bug reports, feature requests, ratings and suggestions through product-specific feedback forms.</p><span class="status-note">Feedback collection setup is next</span></article><article class="insight-card" id="growthOverview"><div class="eyebrow">02 / Growth analytics</div><h2>Measure real activity.</h2><p>Track active users, monthly users, new accounts, retention and product engagement through an installed tracking integration.</p><span class="status-note">Tracking integration is not connected yet</span></article><article class="insight-card"><div class="eyebrow">03 / Product insights</div><h2>Find what to improve.</h2><p>Turn repeated feedback and usage patterns into clear priorities and evidence-based recommendations.</p><span class="status-note">Insights unlock after data collection</span></article></section><div class="section-heading"><div><div class="eyebrow">Your workspace</div><h2>Your products</h2><p class="muted">Manage the products you want to understand better.</p></div></div><div class="toolbar"><input id="search" class="search" placeholder="Search products by name…" aria-label="Search products"><select id="filter"><option value="all">All products</option></select></div>
 <div id="projectGrid" class="grid"><div class="empty">Loading your workspace…</div></div>
@@ -413,11 +468,43 @@ function loadGoogleIdentity(){if(window.google?.accounts?.id)return Promise.reso
 async function setupGoogleSignIn(){const host=$('googleBtn');host.innerHTML='';host.textContent='Loading Google sign-in…';try{await loadGoogleIdentity();const rawNonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rawNonce));const hashedNonce=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');host.textContent='';window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,nonce:hashedNonce,callback:async response=>{host.style.pointerEvents='none';clearMessage('authMessage');try{if(!response?.credential)throw new Error('Google did not return an identity token. Please try again.');const {error}=await supabase.auth.signInWithIdToken({provider:'google',token:response.credential,nonce:rawNonce});if(error)throw error;await syncSession()}catch(err){message('authMessage',err.message||'Google sign-in failed.','error');setupGoogleSignIn()}finally{host.style.pointerEvents=''}}});window.google.accounts.id.renderButton(host,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'rectangular',width:Math.max(200,Math.min(400,host.clientWidth||400))})}catch(err){host.textContent='Google sign-in unavailable';message('authMessage',err.message||'Could not initialize Google sign-in.','error')}}
 setupGoogleSignIn();
 $('signOut').onclick=async()=>{await supabase.auth.signOut();user=null;projects=[];renderAuth()};
+function loadPersonalization(){
+ const prefs=user?.user_metadata?.empire_preferences||{};
+ const form=$('personalizeForm');
+ for(const key of ['experience','stage','goal','kind'])if(prefs[key]&&form.elements[key])form.elements[key].value=prefs[key];
+ const saved=!!prefs.saved_at;
+ $('personalizeTitle').textContent=saved?'Your workspace is personalised.':'Let's make EMPIRE easier to use.';
+ $('personalizeDescription').textContent=saved?'Your guidance level and goals are saved to your account. Change them whenever you need.':'Tell us what you are building and how much guidance you want. You can change this any time.';
+ $('personalizeForm').querySelector('button[type=submit]').textContent=saved?'Update preferences':'Save my preferences';
+}
+$('personalizeForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=submit]'),fd=new FormData(form);
+ const prefs={experience:String(fd.get('experience')),stage:String(fd.get('stage')),goal:String(fd.get('goal')),kind:String(fd.get('kind')),saved_at:new Date().toISOString()};
+ button.disabled=true;$('personalizeStatus').textContent='Saving…';
+ try{const {data,error}=await supabase.auth.updateUser({data:{empire_preferences:prefs}});if(error)throw error;user=data.user||user;$('personalizeStatus').textContent='Saved to your account';loadPersonalization();}
+ catch(err){$('personalizeStatus').textContent=err.message||'Could not save. Try again.'}
+ finally{button.disabled=false}
+});
+$('startAdd').onclick=openAdd;
 function renderAuth(){show($('authView'),!user);show($('appView'),!!user);show($('signOut'),!!user);$('userEmail').textContent=user?.email||''}
-async function syncSession(){const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;renderAuth();if(user){await loadProjects();await acceptInviteFromUrl()}}
+async function syncSession(){const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;renderAuth();if(user){loadPersonalization();await loadProjects();await acceptInviteFromUrl()}}
 supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;renderAuth();if(user)queueMicrotask(loadProjects)});
 async function loadProjects(){if(!user)return;const {data,error}=await supabase.from('projects').select('id,user_id,name,url,type,created_at,updated_at').order('updated_at',{ascending:false});if(error){message('globalMessage','Could not load projects: '+error.message,'error');return}projects=data||[];renderProjects()}
-function renderProjects(){const q=$('search').value.trim().toLowerCase(),type=$('filter').value;const filtered=projects.filter(p=>(type==='all'||p.type===type)&&(!q||(p.name+' '+(p.url||'')).toLowerCase().includes(q)));$('totalProjects').textContent=projects.length;$('ownedProjects').textContent=projects.filter(p=>p.user_id===user.id).length;$('sharedProjects').textContent=projects.filter(p=>p.user_id!==user.id).length;const grid=$('projectGrid');if(!filtered.length){grid.innerHTML='<div class="empty"><h3>'+(projects.length?'No matching products':'Add your first product.')+'</h3><p>'+(projects.length?'Try another search.':'Start by adding the product you want to understand better.')+'</p>'+(projects.length?'':'<button id="emptyAdd" class="btn primary">Add your first product</button>')+'</div>';const b=$('emptyAdd');if(b)b.onclick=openAdd;return}grid.innerHTML=filtered.map(p=>{const own=p.user_id===user.id;return '<article class="project"><div class="project-top"><span class="type">'+'PRODUCT'+'</span><span class="role">'+(own?'Owner':'Shared')+'</span></div><h3>'+escapeHtml(p.name)+'</h3>'+(p.url?'<a href="'+escapeHtml(p.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(p.url)+'</a>':'<span class="muted" style="font-size:11px">No link added</span>')+'<div class="project-foot"><span class="muted" style="font-size:10px">'+new Date(p.updated_at).toLocaleDateString()+'</span><button class="btn" data-open="'+p.id+'">Open ↗</button></div></article>'}).join('');grid.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openProductDashboard(b.dataset.open))}
+function renderProjects(){const q=$('search').value.trim().toLowerCase(),type=$('filter').value;const filtered=projects.filter(p=>(type==='all'||p.type===type)&&(!q||(p.name+' '+(p.url||'')).toLowerCase().includes(q)));$('totalProjects').textContent=projects.length;$('ownedProjects').textContent=projects.filter(p=>p.user_id===user.id).length;$('sharedProjects').textContent=projects.filter(p=>p.user_id!==user.id).length;const grid=$('projectGrid');if(!filtered.length){grid.innerHTML='<div class="empty"><h3>'+(projects.length?'No matching products':'Add your first product.')+'</h3><p>'+(projects.length?'Try another search.':'Start by adding the product you want to understand better.')+'</p>'+(projects.length?'':'<button id="emptyAdd" class="btn primary">Add your first product</button>')+'</div>';const b=$('emptyAdd');if(b)b.onclick=openAdd;return}grid.innerHTML=filtered.map(p=>{const own=p.user_id===user.id;return '<article class="project"><div class="project-top"><span class="type">'+'PRODUCT'+'</span><span class="role">'+(own?'Owner':'Shared')+'</span></div><h3>'+escapeHtml(p.name)+'</h3>'+(p.url?'<a href="'+escapeHtml(p.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(p.url)+'</a>':'<span class="muted" style="font-size:11px">No link added</span>')+'<div class="project-foot"><span class="muted" style="font-size:10px">'+new Date(p.updated_at).toLocaleDateString()+'</span><button class="btn" data-open="'+p.id+'">Open ↗</button></div></article>'}).join('');grid.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openProductDashboard(b.dataset.open));updateGettingStarted()}
+function updateGettingStarted(){
+ const first=projects[0],hasProduct=projects.length>0;
+ $('setupProgress').textContent=(hasProduct?1:0)+' of 3 complete';
+ const connect=$('startConnect'),audience=$('startAudience');
+ if(hasProduct){
+  connect.href='./api.html?product='+encodeURIComponent(first.id);connect.textContent='Connect '+first.name;
+  audience.href='./audience.html?product='+encodeURIComponent(first.id);audience.textContent='Create a feedback form';
+ }else{
+  connect.href='#projectGrid';connect.textContent='Choose a product first';
+  audience.href='#projectGrid';audience.textContent='Choose a product first';
+ }
+ $('startConnect').classList.toggle('primary',hasProduct);
+ $('startAudience').classList.toggle('primary',hasProduct);
+}
 $('search').addEventListener('input',renderProjects);$('filter').addEventListener('change',renderProjects);$('addProject').onclick=openAdd;
 function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;show($('modalBack'))}
 function closeModal(){show($('modalBack'),false);activeProject=null}
