@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Discover EMPIRE — organize your projects, understand your audience, and improve what you build.">
-<title>About EMPIRE — A home for what you build</title>
+<title>EMPIRE — Build with clarity</title>
+<link rel="icon" type="image/svg+xml" href="./assets/empire-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -139,15 +140,6 @@ button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:h
 .loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
 
 
-/* Three-step marquee: one real card visible at a time, no duplicated slides */
-.step-marquee{width:min(760px,100%);margin:0 auto;overflow:hidden;border:1.5px solid #080808;background:#f8f7f4;position:relative}
-.step-grid{display:flex;width:300%;border:0;transition:transform .75s cubic-bezier(.22,.75,.25,1);will-change:transform}
-.step-grid .step{flex:0 0 33.333333%;width:33.333333%;min-height:220px;padding:36px clamp(24px,6vw,64px);border:0!important;display:flex;flex-direction:column;justify-content:center;background:#f8f7f4}
-.step-grid .step small{font-weight:800;color:#080808!important;letter-spacing:2.5px}
-.step-grid .step h3{font:700 clamp(27px,4vw,38px)/1.1 var(--display);color:#080808;margin:20px 0 12px}
-.step-grid .step p{max-width:540px;color:#303030!important;font:16px/1.7 var(--serif)}
-@media(max-width:760px){.step-grid .step{min-height:210px;padding:28px 22px}.step-grid .step h3{font-size:27px}}
-@media(prefers-reduced-motion:reduce){.step-grid{transition:none}}
 
 
 /* EMPIRE unified visual system — warm ivory, sage and charcoal */
@@ -348,6 +340,18 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
 .wrap,.shell,.workspace,.main,.content,.page,.builder,.form-builder,.section-wrap{background:#f4f5f0!important}
 .panel,.form-card,.question,.card,.modal,.workspace-card,.preview-panel,.live-preview,.toolbar,.sidebar,.response-card,.metric,.project{border-color:#d9e1da!important;box-shadow:0 4px 16px rgba(58,75,63,.045)!important}
 .field,.formrow,.form-row,.answer,.option,.question-row{border-color:transparent!important;box-shadow:none!important}
+
+/* EMPIRE finishing details */
+.frame{transition:transform .22s ease,box-shadow .22s ease!important}
+.frame:hover{transform:translateY(-7px) scale(1.015)!important;box-shadow:0 28px 58px rgba(35,54,42,.24),0 0 0 1px #9caf9e!important;z-index:8}
+.story-art{transition:transform .22s ease,box-shadow .22s ease!important}
+.story-art:hover{transform:translateY(-5px)!important;box-shadow:0 22px 48px rgba(35,54,42,.16)!important}
+.step-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;transform:none!important;gap:14px!important;border:0!important}
+.step-grid .step{width:auto!important;min-width:0;min-height:205px;padding:28px 24px!important;border:1px solid #d9e1da!important;background:#fbfcf8!important;display:flex;flex-direction:column;justify-content:center}
+.step-grid .step:last-child{border:1px solid #d9e1da!important}
+.step-grid .step p{max-width:none}
+@media(max-width:760px){.step-grid{grid-template-columns:1fr!important;gap:10px!important}.step-grid .step{min-height:0;padding:24px 20px!important}}
+@media(prefers-reduced-motion:reduce){.frame,.story-art{transition:none!important}.frame:hover,.story-art:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -355,32 +359,30 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
 <main>
 <section class="hero" aria-label="EMPIRE introduction">
 <div class="halo"></div><div class="dust"></div>
-<div class="frame frame-a" data-float><div class="art" role="img" aria-label="Website interface preview"></div></div>
-<div class="frame frame-b" data-float><div class="art" role="img" aria-label="Game editor interface preview"></div></div>
-<div class="frame frame-c" data-float><div class="art" role="img" aria-label="Mobile app dashboard preview"></div></div>
-<div class="frame frame-d" data-float><div class="art" role="img" aria-label="Website project preview"></div></div>
+<div class="frame frame-a" data-float><div class="art" role="img" aria-label="Product interface preview"></div></div>
+<div class="frame frame-b" data-float><div class="art" role="img" aria-label="Interactive product preview"></div></div>
+<div class="frame frame-c" data-float><div class="art" role="img" aria-label="Application interface preview"></div></div>
+<div class="frame frame-d" data-float><div class="art" role="img" aria-label="Product dashboard preview"></div></div>
 <div class="hero-copy"><div class="script">Your next build deserves a better system.</div><h1>MEET<br><span>EMPIRE</span></h1><div class="hero-sub">CREATOR TOOLS. REAL SIGNAL. BETTER BUILDS.</div><p class="hero-desc">Your projects, feedback and team access — all in one sharp, private workspace. Less chaos. More clarity. Better decisions.</p></div>
 <a class="scroll" href="#intro">Discover the platform ↓</a>
 </section>
 <section class="intro reveal" id="intro"><div class="kicker">What EMPIRE is for</div><h2>Your work is everywhere.<br><em>Your product clarity should not be.</em></h2><p>EMPIRE gives builders one place to manage projects, collect feedback and keep collaborators' access organized. No hype dashboard or fake growth promises — just practical tools to stay in control and make smarter product decisions.</p></section>
-<section class="story" id="story"><div class="story-art reveal"><div class="story-art-inner" role="img" aria-label="Illustration of a private project workspace showing website, game, app and SaaS project records"></div></div><div class="story-copy reveal"><div class="kicker">A workspace for the whole product journey</div><h2 class="section-title">Not another builder.<br><em>A place to learn from what you built.</em></h2><p>You launch a Roblox game, publish a website, or start a SaaS product. EMPIRE gives each project a home — and helps you go beyond simply storing its link.</p><p>Track activity on a connected website, review visitor and page-view trends, see feedback, or publish a custom audience form and analyze the responses. Connect and listen where you need shared access.</p><div class="story-note">One workspace · Separate project permissions</div></div></section>
+<section class="story" id="story"><div class="story-art reveal"><div class="story-art-inner" role="img" aria-label="Illustration of a private workspace for managing products"></div></div><div class="story-copy reveal"><div class="kicker">A workspace for the whole product journey</div><h2 class="section-title">Not another builder.<br><em>A place to learn from what you built.</em></h2><p>Whatever kind of digital product you build, EMPIRE gives it a private home — and helps you go beyond simply storing its details.</p><p>Connect supported activity tracking, review real usage signals, collect feedback, or publish a custom audience form and analyze the responses. Add and organizeen where you need shared access.</p><div class="story-note">One workspace · Separate project permissions</div></div></section>
 <section class="capabilities" id="capabilities"><div class="cap-head reveal"><div class="kicker">What you can actually do</div><h2 class="section-title">Organize your work.<br><em>Listen to your users. Learn from activity.</em></h2><p>Tools to organize, measure and improve your digital projects.</p></div><div class="cap-grid">
-<article class="cap reveal"><div class="num">01 / ORGANIZE</div><h3>Organize your projects</h3><p>Store your games, websites, apps and SaaS projects in one private workspace.</p></article>
+<article class="cap reveal"><div class="num">01 / ORGANIZE</div><h3>Organize your projects</h3><p>Keep every product you build organized in one private workspace.</p></article>
 <article class="cap reveal"><div class="num">02 / CONTROL</div><h3>Understand product activity</h3><p>Add EMPIRE's tracking snippet to a site and view visitor IDs, page views, recent activity and tracked signup events.</p></article>
 <article class="cap reveal"><div class="num">03 / FIND</div><h3>Collect real audience feedback</h3><p>Create custom feedback forms, share a public link and gather responses without requiring visitors to create an EMPIRE account.</p></article>
 <article class="cap reveal"><div class="num">04 / UPDATE</div><h3>Analyze form responses</h3><p>Review response counts, submission trends, answer summaries and individual responses from your audience forms.</p></article>
 <article class="cap reveal"><div class="num">05 / PRIVATE</div><h3>Share access carefully</h3><p>Sign in to manage your private workspace and invite collaborators with appropriate project access.</p></article>
 <article class="cap reveal"><div class="num">06 / COLLABORATE</div><h3>Keep projects in one place</h3><p>Search and filter your project directory as your portfolio grows.</p></article>
 </div></section>
-<section class="steps"><div class="steps-head reveal"><div class="kicker">How you use EMPIRE</div><h2 class="section-title">Get started<br><em>in three simple steps.</em></h2></div><div class="step-marquee" aria-label="Three steps to get started with EMPIRE">
-<div class="step-grid" id="empireStepsTrack">
+<section class="steps"><div class="steps-head reveal"><div class="kicker">How you use EMPIRE</div><h2 class="section-title">Get started<br><em>in three simple steps.</em></h2></div><div class="step-grid" aria-label="Three steps to get started with EMPIRE">
 <article class="step"><small>STEP 01</small><h3>Sign in</h3><p>Use your Google account to create or access your EMPIRE workspace.</p></article>
-<article class="step"><small>STEP 02</small><h3>Add what you have built</h3><p>Add your game, website, app or digital product to your workspace.</p></article>
-<article class="step"><small>STEP 03</small><h3>Invite collaborators</h3><p>Connect website tracking or publish an audience form to start collecting real signals from users.</p></article>
-</div>
+<article class="step"><small>STEP 02</small><h3>Add your product</h3><p>Create a private workspace entry for the product you build and manage.</p></article>
+<article class="step"><small>STEP 03</small><h3>Connect and learn</h3><p>Collect feedback and connect supported data sources to understand how people use your product.</p></article>
 </div></section>
 <section class="truth reveal"><div class="kicker">Know what EMPIRE does — and does not do</div><h2 class="section-title">Product insights,<br><em>not made-up metrics.</em></h2><p>EMPIRE does not build or host your product, and analytics only appear after you connect tracking and collect real activity. Signup events depend on your own product sending them; EMPIRE cannot infer verified accounts or revenue from page views. Audience forms block repeat submissions from the same browser identifier, but anonymous forms cannot guarantee one response per human. We show collected data — not invented numbers.</p><div class="status">Current features · Project hub, event analytics & audience forms</div></section>
-<section class="end"><div class="script">Your work deserves a home.</div><h2>Make it yours.</h2><a class="button" href="./workspace/">Enter EMPIRE workspace ↗</a><footer><span>© EMPIRE</span><span>BUILD · CONTROL · SCALE</span><span><a href="./workspace/">Enter workspace</a></span></footer></section>
+<section class="end"><div class="script">Your work deserves a home.</div><h2>Make it yours.</h2><a class="button" href="./workspace/">Enter EMPIRE workspace ↗</a><footer><span>© EMPIRE 2026</span><span>BUILD · CONTROL · SCALE</span><span><a href="./workspace/">Enter workspace</a></span></footer></section>
 </main>
 <script>
 (function(){
@@ -394,25 +396,6 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
  }
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-})();
-</script>
-
-<script>
-(function(){
- const track=document.getElementById('empireStepsTrack');
- if(!track)return;
- const slides=track.querySelectorAll('.step');
- if(slides.length!==3)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=0;
- function showNext(){active=(active+1)%3;track.style.transform='translateX(-'+(active*33.333333)+'%)';}
- if(!reduced){let timer=setInterval(showNext,3200);
-  const frame=track.closest('.step-marquee');
-  frame.addEventListener('mouseenter',()=>clearInterval(timer));
-  frame.addEventListener('mouseleave',()=>{clearInterval(timer);timer=setInterval(showNext,3200);});
-  frame.addEventListener('focusin',()=>clearInterval(timer));
-  frame.addEventListener('focusout',()=>{clearInterval(timer);timer=setInterval(showNext,3200);});
- }
 })();
 </script>
 
