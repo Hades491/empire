@@ -63,11 +63,12 @@ x-empire-key: YOUR_PRODUCT_KEY
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 const URL='https://mvriklubjerxykzpgcyn.supabase.co',KEY='sb_publishable_eRXhs6aSPHt7iQqJDyt4Mw_YzT15BYO',supabase=createClient(URL,KEY),$=id=>document.getElementById(id),pid=new URLSearchParams(location.search).get('product');
+let experienceLevel='Beginner';
 function msg(t,warn=false){$('message').textContent=t;$('message').className='notice'+(warn?' warn':'')}
 function bytesToHex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
 function base64url(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')}
 async function loadStatus(){const {data,error}=await supabase.rpc('get_product_api_key_status',{p_project_id:pid});if(error){$('keyStatus').textContent=error.message;$('createKey').disabled=true;return}const active=data?.key_prefix&&!data?.revoked_at;$('keyStatus').innerHTML=active?'Active key: <b>'+data.key_prefix+'</b> · Created '+new Date(data.created_at).toLocaleString():(data?.revoked_at?'Key revoked · '+new Date(data.revoked_at).toLocaleString():'No API key created yet.');$('createKey').textContent=active?'Rotate API key':'Create API key';$('createKey').disabled=false;$('revokeKey').disabled=!active}
-async function init(){if(!pid){msg('No product selected. Open this page from a product dashboard.',true);$('productName').textContent='Product not selected';return}const {data:{session}}=await supabase.auth.getSession();if(!session){location.href='./index.html';return}const {data,error}=await supabase.from('projects').select('id,name').eq('id',pid).maybeSingle();if(error||!data){msg('Product not found or access denied.',true);return}$('productName').textContent=data.name;$('back').href='./dashboard.html?product='+encodeURIComponent(pid);const saved=session.user.user_metadata?.empire_preferences?.environment;if(saved&&Array.from($('environmentChoice').options).some(option=>option.value===saved))$('environmentChoice').value=saved;updateConnectionAdvice();await loadStatus()}
+async function init(){if(!pid){msg('No product selected. Open this page from a product dashboard.',true);$('productName').textContent='Product not selected';return}const {data:{session}}=await supabase.auth.getSession();if(!session){location.href='./index.html';return}const {data,error}=await supabase.from('projects').select('id,name').eq('id',pid).maybeSingle();if(error||!data){msg('Product not found or access denied.',true);return}$('productName').textContent=data.name;$('back').href='./dashboard.html?product='+encodeURIComponent(pid);experienceLevel=session.user.user_metadata?.empire_preferences?.experience||'Beginner';const saved=session.user.user_metadata?.empire_preferences?.environment;if(saved&&Array.from($('environmentChoice').options).some(option=>option.value===saved))$('environmentChoice').value=saved;updateConnectionAdvice();await loadStatus()}
 function updateConnectionAdvice(){
  const value=$('environmentChoice').value;
  const advice={
@@ -78,7 +79,7 @@ function updateConnectionAdvice(){
   'Backend or API':'Recommended for reliable business events. Store the product key as a server-side secret and send events from your backend. Never put the key in public source code.',
   'Other':'If your product can make HTTPS requests, it can use this endpoint. If not, a developer may need to build a small connector.'
  };
- $('connectionAdvice').textContent=advice[value]||advice['Not sure yet'];
+ const extra=experienceLevel==='Beginner'?' Start with the steps shown below; you can ask a developer for help with the technical part.':experienceLevel==='Advanced'?' Advanced: send a POST request to the shared endpoint and keep the product key server-side wherever possible.':' You can use the ready-made example below or ask a developer to adapt the same request.';$('connectionAdvice').textContent=(advice[value]||advice['Not sure yet'])+extra;
 }
 $('environmentChoice').addEventListener('change',updateConnectionAdvice);
 $('saveEnvironment').onclick=async()=>{
