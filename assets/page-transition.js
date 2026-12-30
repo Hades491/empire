@@ -8,14 +8,14 @@
     #empire-page-loader .loader-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
     #empire-page-loader .loader-mark{font:700 17px Arial,sans-serif;letter-spacing:4px;color:#39483f}
     #empire-page-loader .loader-mark span{color:#090909}
-    #empire-page-loader .loader-ring{width:36px;height:36px;border:2px solid #d9e2da;border-top-color:#718879;border-right-color:#718879;border-radius:0;animation:empire-spin .75s linear infinite}
+    #empire-page-loader .loader-ring{width:42px;height:42px;border:2px solid #d9e2da;border-top-color:#718879;border-right-color:#718879;border-radius:50%;animation:empire-spin .72s linear infinite;transform-origin:center;will-change:transform}
     #empire-page-loader .loader-caption{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#6c786f}
     @keyframes empire-spin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){#empire-page-loader{transition:none}#empire-page-loader .loader-ring{animation-duration:1.8s}}
   `;
   document.head.appendChild(style);
   const hoverStyle=document.createElement('style');
-  hoverStyle.textContent="\n    :where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.nav-item,.tab,.status-note,.feature-card){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}\n    :where(button,.btn,.button):hover{background-color:#eaf0eb!important;border-color:#a9bcae!important;color:#39483f!important}\n    :where(.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card):hover{border-color:#b9c9bd!important;box-shadow:0 8px 22px rgba(65,85,71,.08)!important}\n    @media(prefers-reduced-motion:reduce){:where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card){transition:none!important}}\n";
+  hoverStyle.textContent="\n    :where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.nav-item,.tab,.status-note,.feature-card,.frame,.story-art){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}\n    :where(button,.btn,.button):hover{background-color:#eaf0eb!important;border-color:#a9bcae!important;color:#39483f!important}\n    :where(.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card,.frame,.story-art):hover{border-color:#b9c9bd!important;box-shadow:0 8px 22px rgba(65,85,71,.08)!important}\n    @media(prefers-reduced-motion:reduce){:where(button,.btn,.button,.insight-card,.metric,.panel,.project,.cap,.step,.stat,.card,.workspace-card,.form-card,.question,.dash-panel,.feature-card){transition:none!important}}\n";
   document.head.appendChild(hoverStyle);
   const overlay=document.createElement('div');
   overlay.id='empire-page-loader';
