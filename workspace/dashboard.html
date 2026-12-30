@@ -59,6 +59,20 @@ button.primary,.btn.primary,.button.primary,#saveForm,.btn.black{background:#080
 .cap:hover,.button:hover,button:hover,.btn:hover{background:#deddd8!important;color:#080808!important;box-shadow:4px 4px 0 #080808!important}
 button.primary:hover,.btn.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* EMPIRE — remove remaining gold/brown accents across every page */
+:root{color-scheme:light!important;--gold:#080808!important;--gold2:#080808!important;--bg:#f1f0ec!important;--panel:#f8f7f4!important;--panel2:#e7e6e1!important;--ink:#080808!important;--muted:#393939!important;--line:#080808!important}
+.insight-card,.status-note,.feature-card,.status-pill,.setup-note,.integration-note{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important;box-shadow:none!important}
+.insight-card h2,.insight-card .eyebrow,.insight-card p,.insight-card .status-note,.status-note,.feature-card h2,.feature-card p{color:#080808!important}
+.insight-card,.feature-card{background-image:none!important}
+.status-note,.status-pill,.live,.preview-tag,.truth .status{background:#e7e6e1!important;border:1.5px solid #080808!important;color:#080808!important}
+.eyebrow,.kicker,.num,.step small,.story-note,.script,.hero-sub,.mark,.brand-mark{color:#080808!important}
+.btn,.button,.primary,.type-btn,.template{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important}
+.btn.primary,.button.primary,button.primary,#saveForm,.btn.black{background:#080808!important;color:#f8f7f4!important}
+button:hover,.btn:hover,.button:hover,.primary:hover,.type-btn:hover,.template:hover{background:#deddd8!important;color:#080808!important}
+.btn.primary:hover,.button.primary:hover,button.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
+.loader,.loading,.loading-screen,#loader,#pageLoader,.page-loader{background:#f1f0ec!important;color:#080808!important;border-color:#080808!important}
+
 </style></head>
 <body><div class="shell">
 <header class="top"><a class="brand" href="./index.html"><span class="mark">E</span><span>EMPIRE</span></a><div class="topright"><span id="liveStatus" class="status"><i class="dot"></i> Connecting data</span><div class="navwrap"><button id="menuBtn" class="btn" aria-label="Open dashboard menu">☰ Menu</button><div id="menu" class="navmenu hidden"><a href="./index.html">Products workspace</a><a id="audienceLink" href="#">Audience feedback & forms</a><a id="overviewLink" href="#">Product overview</a></div></div><button id="signOut" class="btn">Sign out</button></div></header>
