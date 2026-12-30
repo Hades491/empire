@@ -40,6 +40,21 @@ footer{color:#555!important;border-color:#111!important}
 h1,h2,h3,.section-title{letter-spacing:-.04em!important}
 .top{border-bottom:2px solid #111!important}
 
+
+/* EMPIRE — softer light surface, stronger black contrast */
+:root{--bg:#f1f0ec!important;--panel:#f8f7f4!important;--panel2:#e7e6e1!important;--ink:#080808!important;--muted:#393939!important;--line:#080808!important}
+html,body{background:#f1f0ec!important;color:#080808!important}
+.top,.shell,.wrap,.workspace,.main,.content,.layout,.hero,.story,.intro,.capabilities,.steps,.truth,.end,.section,.section-wrap{background-color:#f1f0ec!important}
+.panel,.project,.stat,.cap,.question,.preview-panel,.live-preview,.notice,.authwrap,.form-card,.card,.box,.response-card,.formrow,.answer,.field,.workspace-card,.modal,.sidebar,.toolbar,.metric{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important}
+input,textarea,select,.search,.url input,.field input,.field textarea,.field select{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important}
+button,.btn,.button,.type-btn,.template{background:#f8f7f4!important;color:#080808!important;border:1.5px solid #080808!important;font-weight:800!important}
+button.primary,.btn.primary,.button.primary,#saveForm,.btn.black{background:#080808!important;color:#f8f7f4!important;border:1.5px solid #080808!important}
+.top{background:#e7e6e1!important;border-bottom:2px solid #080808!important}
+.hero h1,.hero h1 span,.end h2,h1,h2,h3,.section-title,.metric strong,.stat strong{color:#080808!important}
+.hero-desc,.intro p,.story-copy p,.cap p,.step p,.truth p,.cap-head p{color:#303030!important}
+.cap:hover,.button:hover,button:hover,.btn:hover{background:#deddd8!important;color:#080808!important;box-shadow:4px 4px 0 #080808!important}
+button.primary:hover,.btn.primary:hover,#saveForm:hover{background:#272727!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head><body><main class="wrap"><a class="brand" href="./index.html">◉ EMPIRE</a><section class="panel"><div class="mark">✓</div><div class="eyebrow">Audience / Publishing complete</div><h1 id="heading">Form published. Ready to share.</h1><div class="live">OPEN FOR 24 HOURS</div><p id="description">Your feedback form is live. Share the link below with your audience.</p><div class="field">Your respondent URL</div><div class="url"><input id="link" readonly aria-label="Respondent URL"><button class="btn" id="copy">Copy URL</button></div><p class="small" id="expiry"></p><a class="secondary" id="open" target="_blank" rel="noopener">Open form ↗</a><p class="small" id="status"></p></section></main><script>
 const p=new URLSearchParams(location.search),id=p.get('id'),expires=p.get('expires'),title=p.get('title')||'Your form';const valid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id||'');const link=location.origin+location.pathname.replace(/[^/]*$/,'')+'form.html?id='+encodeURIComponent(id||'');document.getElementById('heading').textContent=valid?'Your form is live.':'Form link unavailable';document.getElementById('description').textContent=valid?'“'+title+'” is published. Share this URL with your audience; respondents do not need an EMPIRE account.':'The publishing details are missing. Return to Audience & Forms and publish again.';document.getElementById('link').value=valid?link:'';document.getElementById('open').href=valid?link:'#';document.getElementById('copy').disabled=!valid;document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);document.getElementById('status').textContent='URL copied.'}catch{document.getElementById('link').select();document.getElementById('status').textContent='Select and copy the URL above.'}};if(expires){const d=new Date(expires);document.getElementById('expiry').textContent='Response window closes: '+d.toLocaleString()+(d<=new Date()?' · This form has expired.':'');if(d<=new Date())document.querySelector('.live').textContent='RESPONSE WINDOW ENDED'}
 </script><script src="../assets/page-transition.js" defer></script>
