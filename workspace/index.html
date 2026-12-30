@@ -418,6 +418,7 @@ html,body{background:#f4f5f0!important;color:#39443d!important}
   <label>What stage is your product at?<select name="stage"><option value="Building">I'm still building it</option><option value="Launched">It's already launched</option><option value="Growing">It already has users</option></select></label>
   <label>What do you want help with first?<select name="goal"><option value="Understand my audience">Understand my audience</option><option value="Improve my product">Improve my product</option><option value="Track product activity">Track product activity</option><option value="Collect feedback">Collect feedback</option><option value="Grow my product">Grow my product</option></select></label>
   <label>What are you creating?<select name="kind"><option value="Digital product">A digital product</option><option value="Physical product">A physical product</option><option value="Other">Something else</option></select></label>
+  <label>Where does it run?<select name="environment"><option value="Not sure yet">I'm not sure yet</option><option value="Browser">In a browser</option><option value="Mobile app">As a mobile app</option><option value="Game or interactive app">As a game or interactive app</option><option value="Backend or API">On a server or API</option><option value="Other">Somewhere else</option></select></label>
   <div class="personalize-actions"><button class="btn primary" type="submit">Save my preferences</button><span id="personalizeStatus" role="status"></span></div>
  </form>
 </section>
@@ -471,7 +472,7 @@ $('signOut').onclick=async()=>{await supabase.auth.signOut();user=null;projects=
 function loadPersonalization(){
  const prefs=user?.user_metadata?.empire_preferences||{};
  const form=$('personalizeForm');
- for(const key of ['experience','stage','goal','kind'])if(prefs[key]&&form.elements[key])form.elements[key].value=prefs[key];
+ for(const key of ['experience','stage','goal','kind','environment'])if(prefs[key]&&form.elements[key])form.elements[key].value=prefs[key];
  const saved=!!prefs.saved_at;
  $('personalizeTitle').textContent=saved?'Your workspace is personalised.':'Let's make EMPIRE easier to use.';
  $('personalizeDescription').textContent=saved?'Your guidance level and goals are saved to your account. Change them whenever you need.':'Tell us what you are building and how much guidance you want. You can change this any time.';
@@ -479,7 +480,7 @@ function loadPersonalization(){
 }
 $('personalizeForm').addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=submit]'),fd=new FormData(form);
- const prefs={experience:String(fd.get('experience')),stage:String(fd.get('stage')),goal:String(fd.get('goal')),kind:String(fd.get('kind')),saved_at:new Date().toISOString()};
+ const prefs={experience:String(fd.get('experience')),stage:String(fd.get('stage')),goal:String(fd.get('goal')),kind:String(fd.get('kind')),environment:String(fd.get('environment')),saved_at:new Date().toISOString()};
  button.disabled=true;$('personalizeStatus').textContent='Saving…';
  try{const {data,error}=await supabase.auth.updateUser({data:{empire_preferences:prefs}});if(error)throw error;user=data.user||user;$('personalizeStatus').textContent='Saved to your account';loadPersonalization();}
  catch(err){$('personalizeStatus').textContent=err.message||'Could not save. Try again.'}
