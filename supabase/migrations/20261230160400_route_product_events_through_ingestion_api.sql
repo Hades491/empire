@@ -1,0 +1,1 @@
+revoke insert on public.product_events from anon, authenticated;
