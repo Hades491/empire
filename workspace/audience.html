@@ -206,6 +206,13 @@ hr,.divider,.section-heading,.footer,.top{border-color:#d9e1da!important}
 .preview-required{color:#a56f63!important}
 .field input,.field select,.field textarea,.preview-question input,.preview-question select,.preview-question textarea{accent-color:#718879!important}
 
+
+
+/* Form and workspace surfaces: remove legacy black framing */
+html,body{background:#f4f5f0!important;color:#39443d!important}
+.wrap,.shell,.workspace,.main,.content,.page,.builder,.form-builder,.section-wrap{background:#f4f5f0!important}
+.panel,.form-card,.question,.card,.modal,.workspace-card,.preview-panel,.live-preview,.toolbar,.sidebar,.response-card,.metric,.project{border-color:#d9e1da!important;box-shadow:0 4px 16px rgba(58,75,63,.045)!important}
+.field,.formrow,.form-row,.answer,.option,.question-row{border-color:transparent!important;box-shadow:none!important}
 </style></head><body><div class="shell"><header class="top"><a class="brand" href="./index.html">◉ EMPIRE</a><div class="row" style="margin:0"><a class="btn" id="back">← Dashboard</a><button class="btn" id="signout">Sign out</button></div></header><section class="head"><div class="eyebrow">Audience / Forms & insights</div><h1>Get real feedback.</h1><p class="muted">Create a focused feedback form, share its 24-hour link, and review the responses that come back.</p></section><div id="msg" class="notice hidden"></div><div class="row"><button class="btn" id="tabResults">Form responses & insights</button></div>
 <section id="builder" class="layout" style="margin-top:15px"><div class="panel"><h2>Form setup</h2><div class="field"><label>Form title</label><input id="title" maxlength="150" placeholder="e.g. Roblox game update feedback"></div><div class="field"><label>Description / intro</label><textarea id="desc" maxlength="2000" placeholder="Tell respondents what this form is about"></textarea></div><div class="notice">Once published, the share link accepts responses for 24 hours. Anyone with the link can respond without an EMPIRE account.</div><h2 style="margin-top:25px">Questions</h2><div id="questions"></div><div class="row"><button class="btn" id="addQuestion">＋ Add question</button><button class="btn primary" id="saveForm">Create &amp; open form</button></div></div><div class="panel"><h2>Add a question type</h2><p class="muted">Click a type to add a question in that format to your form.</p><div class="type-grid">
 <button class="type-btn" data-addtype="short_text"><b>Short answer</b><small>One-line text response</small><span>＋ Add</span></button>
